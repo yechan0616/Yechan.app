@@ -22,6 +22,8 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { PasskeyManager as PasskeyManager_ed04c07342d61aab91b3713e7f1e0a16 } from '../../features/auth/components/PasskeyManager/passkey-manager.index'
+import { Icon as Icon_bebc0ea0f87d16e91a3c2b4ed47767eb } from '../../features/branding/components/Icon/icon.index'
+import { Logo as Logo_3d943f45c670a60791fb994855e1fab3 } from '../../features/branding/components/Logo/logo.index'
 import { PasskeyLogin as PasskeyLogin_60e15d89af3588d2b12bf05e4d8a3c54 } from '../../features/auth/components/PasskeyLogin/passkey-login.index'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -51,6 +53,8 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/features/auth/components/PasskeyManager/passkey-manager.index#PasskeyManager": PasskeyManager_ed04c07342d61aab91b3713e7f1e0a16,
+  "/features/branding/components/Icon/icon.index#Icon": Icon_bebc0ea0f87d16e91a3c2b4ed47767eb,
+  "/features/branding/components/Logo/logo.index#Logo": Logo_3d943f45c670a60791fb994855e1fab3,
   "/features/auth/components/PasskeyLogin/passkey-login.index#PasskeyLogin": PasskeyLogin_60e15d89af3588d2b12bf05e4d8a3c54,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

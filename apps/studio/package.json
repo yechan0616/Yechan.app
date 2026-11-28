@@ -28,6 +28,8 @@
     "@payloadcms/next": "~3.94.2",
     "@payloadcms/richtext-lexical": "~3.94.2",
     "@payloadcms/ui": "~3.94.2",
+    "@simplewebauthn/browser": "^14.0.0",
+    "@simplewebauthn/server": "^14.1.0",
     "@yechan/cms-types": "workspace:*",
     "@yechan/typescript-config": "workspace:*",
     "cross-env": "^7.0.3",

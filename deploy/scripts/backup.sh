@@ -16,6 +16,7 @@ set -a
 set +a
 
 mkdir -p "$TARGET"
+trap 'rm -rf "$TARGET"' ERR
 
 "${COMPOSE[@]}" exec -T postgres pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc > "$TARGET/db.dump"
 

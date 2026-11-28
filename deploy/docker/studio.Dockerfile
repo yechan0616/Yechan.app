@@ -20,14 +20,22 @@ ENV DATABASE_URI=postgres://build:build@localhost:5432/build \
   STUDIO_URL=https://studio.yechan.app \
   WEB_URL=https://www.yechan.app \
   REVALIDATE_SECRET=build-only
-RUN pnpm turbo run build --filter=@yechan/studio
+RUN pnpm turbo run build --filter=@yechan/studio \
+  && rm -rf apps/studio/.next/cache apps/studio/.next/standalone
 
-# Keeps the full workspace so `pnpm migrate` and other Payload CLI scripts run in the container
+FROM base AS prod-deps
+COPY --from=prune /app/out/json/ .
+RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
+  pnpm install --frozen-lockfile --prod
+
+# Runs with `next start` (not standalone) so `pnpm migrate` and other Payload CLI scripts work
 FROM base AS runner
 ENV NODE_ENV=production \
   PORT=3001 \
   MEDIA_DIR=/data/media
-COPY --from=build --chown=node:node /app ./
+COPY --from=prod-deps --chown=node:node /app ./
+COPY --from=prune --chown=node:node /app/out/full/ ./
+COPY --from=build --chown=node:node /app/apps/studio/.next ./apps/studio/.next
 RUN mkdir -p /data/media && chown node:node /data/media
 USER node
 WORKDIR /app/apps/studio

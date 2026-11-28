@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { AnimatePresence } from 'framer-motion'
 
@@ -35,14 +35,18 @@ type Props = {
 
 const { animation } = theme
 
+const leave = {
+  opacity: 0,
+  filter: `blur(${animation.blur / 2}px)`,
+  transition: { duration: animation.duration.fast / 2, ease: animation.ease },
+}
+
+const blockVariants = { hidden: { opacity: 1 }, shown: { opacity: 1 }, exit: leave }
+
 const listVariants = {
   hidden: { opacity: 1 },
   shown: { opacity: 1, transition: { staggerChildren: animation.stagger / 2 } },
-  exit: {
-    opacity: 0,
-    filter: `blur(${animation.blur / 2}px)`,
-    transition: { duration: animation.duration.fast / 2, ease: animation.ease },
-  },
+  leave,
 }
 
 type ViewProps = Props & { query: ListQuery; pathname: string }
@@ -59,49 +63,58 @@ function ProjectResultsView({ items, pageSize, messages, pagination, query, path
   } = paginate(filtered.length, pageSize, query.page)
   const visible = filtered.slice(start, end)
   const hrefOf = (next: ListQuery) => `${pathname}${toSearch(next)}`
+  const [hasNavigated, setHasNavigated] = useState(false)
 
   return (
-    <S.Root>
-      <S.Body>
-        <ProjectStatusFilters
-          selected={query.status}
-          label={messages.filter.label}
-          getLabel={(status) => (status === 'all' ? messages.filter.all : messages.status[status])}
-          getHref={(status) => hrefOf({ status, page: 1 })}
-        />
-        {!items.length && <StatusMessage {...messages.empty} />}
-        {items.length > 0 && !filtered.length && <StatusMessage {...messages.filteredEmpty} />}
-        {visible.length > 0 && (
-          <AnimatePresence mode='wait' initial={false}>
-            <S.List
-              key={`${query.status}-${page}`}
-              $rows={totalPages > 1 ? size : 0}
-              variants={listVariants}
-              initial='hidden'
-              animate='shown'
-              exit='exit'
-              onClick={(event) => (event.target as Element).closest('a') && markReturnToList()}
-            >
-              {visible.map((item) => (
-                <ProjectListItem
-                  key={item.id}
-                  title={item.title}
-                  href={item.href}
-                  description={item.description}
-                  status={item.status && messages.status[item.status]}
-                />
-              ))}
-            </S.List>
-          </AnimatePresence>
-        )}
-      </S.Body>
-      {totalPages > 1 && (
-        <Pagination
-          current={page}
-          total={totalPages}
-          getHref={(next) => hrefOf({ status: query.status, page: next })}
-          labels={pagination}
-        />
+    <S.Root onClickCapture={() => setHasNavigated(true)}>
+      <ProjectStatusFilters
+        selected={query.status}
+        label={messages.filter.label}
+        getLabel={(status) => (status === 'all' ? messages.filter.all : messages.status[status])}
+        getHref={(status) => hrefOf({ status, page: 1 })}
+      />
+      {!items.length && <StatusMessage {...messages.empty} />}
+      {items.length > 0 && !filtered.length && <StatusMessage {...messages.filteredEmpty} />}
+      {visible.length > 0 && (
+        <AnimatePresence mode='wait' initial={false}>
+          <S.Block
+            key={query.status}
+            variants={blockVariants}
+            initial='hidden'
+            animate='shown'
+            exit='exit'
+          >
+            <AnimatePresence mode='wait' initial={hasNavigated}>
+              <S.List
+                key={page}
+                $rows={totalPages > 1 ? size : 0}
+                variants={listVariants}
+                initial='hidden'
+                animate='shown'
+                exit='leave'
+                onClick={(event) => (event.target as Element).closest('a') && markReturnToList()}
+              >
+                {visible.map((item) => (
+                  <ProjectListItem
+                    key={item.id}
+                    title={item.title}
+                    href={item.href}
+                    description={item.description}
+                    status={item.status && messages.status[item.status]}
+                  />
+                ))}
+              </S.List>
+            </AnimatePresence>
+            {totalPages > 1 && (
+              <Pagination
+                current={page}
+                total={totalPages}
+                getHref={(next) => hrefOf({ status: query.status, page: next })}
+                labels={pagination}
+              />
+            )}
+          </S.Block>
+        </AnimatePresence>
       )}
     </S.Root>
   )

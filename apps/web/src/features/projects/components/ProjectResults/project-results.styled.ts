@@ -6,17 +6,17 @@ import { m } from 'framer-motion'
 export const Root = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${({ theme }) => theme.space[12]};
-`
-
-export const Body = styled.div`
-  display: flex;
-  flex-direction: column;
   gap: ${({ theme }) => theme.space[8]};
 
   ${({ theme }) => theme.mq.md} {
     gap: ${({ theme }) => theme.space[12]};
   }
+`
+
+export const Block = styled(m.div)`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.space[12]};
 `
 
 export const List = styled(m.ul, {

@@ -40,7 +40,7 @@ const seedProjects = async (payload: Payload) => {
 
   const ids = new Map<string, number>()
   for (const [index, project] of content.projects.entries()) {
-    const { stack, repository, website, ...rest } = project
+    const { stack, repository, website, year, ...rest } = project
     const links = [
       repository && {
         type: 'github' as const,
@@ -53,7 +53,8 @@ const seedProjects = async (payload: Payload) => {
       collection: 'projects',
       data: {
         ...rest,
-        datePrecision: 'month',
+        date: `${year}-01-01T12:00:00.000Z`,
+        datePrecision: 'year',
         links,
         stack: stack.map((name) => skillIds.get(name)).filter((id) => id !== undefined),
         order: index + 1,
@@ -104,7 +105,7 @@ const seedPages = async (payload: Payload, projectIds: Map<string, number>) => {
         {
           heading: 'Building',
           source: 'projects',
-          projects: [projectIds.get('quiet-hours')].filter((id) => id !== undefined),
+          projects: [projectIds.get('audionce')].filter((id) => id !== undefined),
           limit: 1,
         },
         {
@@ -148,7 +149,7 @@ const seedPages = async (payload: Payload, projectIds: Map<string, number>) => {
       backLabel: 'Back to home',
       backHref: '/',
       title: 'History',
-      description: 'Experience and education, year by year.',
+      description: 'Experience, awards, and milestones, year by year.',
     },
     { blockType: 'timeline' },
   ])
@@ -159,7 +160,7 @@ const seedProfile = async (payload: Payload) => {
     slug: 'profile',
     data: {
       name: content.profile.name,
-      tagline: null,
+      tagline: content.profile.tagline,
       bio: richText(content.profile.bio),
       email: content.profile.email,
       socialLinks: content.profile.socialLinks.map((link) => ({ ...link })),

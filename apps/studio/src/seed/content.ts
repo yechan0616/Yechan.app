@@ -29,12 +29,10 @@ export const site = {
   name: 'Alex Morgan',
   description:
     'Portfolio of Alex Morgan, a frontend developer building calm, focused interfaces for everyday tools.',
-  footer: '© {year} Alex Morgan',
 }
 
 export const profile = {
   name: 'Alex Morgan',
-  role: 'Frontend developer',
   email: 'hello@example.com',
   bio: [
     'Frontend developer who designs calm tools for busy days.',

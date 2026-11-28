@@ -31,43 +31,17 @@ export const Projects: CollectionConfig = {
     { name: 'title', type: 'text', label: 'Name', required: true },
     slugField(),
     { name: 'tagline', type: 'text', label: 'Tagline', localized: true },
-    { name: 'thumbnail', type: 'upload', label: 'Thumbnail', relationTo: 'media' },
     dateWithPrecisionField(),
     {
-      type: 'row',
-      fields: [
-        {
-          name: 'status',
-          type: 'select',
-          label: 'Status',
-          enumName: 'enum_projects_project_status',
-          options: [
-            { label: 'In progress', value: 'in-progress' },
-            { label: 'Completed', value: 'completed' },
-            { label: 'Maintained', value: 'maintained' },
-            { label: 'Archived', value: 'archived' },
-          ],
-        },
-        {
-          name: 'type',
-          type: 'select',
-          label: 'Type',
-          options: [
-            { label: 'Work', value: 'work' },
-            { label: 'Personal', value: 'personal' },
-            { label: 'Team', value: 'team' },
-            { label: 'Hackathon', value: 'hackathon' },
-            { label: 'Competition', value: 'competition' },
-            { label: 'Other', value: 'other' },
-          ],
-        },
-      ],
-    },
-    {
-      type: 'row',
-      fields: [
-        { name: 'role', type: 'text', label: 'Role', localized: true },
-        { name: 'team', type: 'text', label: 'Team', localized: true },
+      name: 'status',
+      type: 'select',
+      label: 'Status',
+      enumName: 'enum_projects_project_status',
+      options: [
+        { label: 'In progress', value: 'in-progress' },
+        { label: 'Completed', value: 'completed' },
+        { label: 'Maintained', value: 'maintained' },
+        { label: 'Archived', value: 'archived' },
       ],
     },
     {
@@ -97,8 +71,6 @@ export const Projects: CollectionConfig = {
       ],
     },
     { name: 'designFocus', type: 'textarea', label: 'Design focus', localized: true },
-    { name: 'body', type: 'richText', label: 'Body', localized: true },
-    { name: 'gallery', type: 'upload', label: 'Gallery', relationTo: 'media', hasMany: true },
     {
       name: 'isFeatured',
       type: 'checkbox',

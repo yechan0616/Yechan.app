@@ -1,19 +1,6 @@
 const toOptions = <T extends string>(values: readonly T[]) =>
   values.map((value) => ({ label: value, value }))
 
-export const skillCategories = toOptions([
-  'language',
-  'frontend',
-  'backend',
-  'database',
-  'mobile',
-  'devops',
-  'design',
-  'hardware',
-  'tool',
-  'other',
-])
-
 export const timelineTypes = toOptions([
   'work',
   'education',
@@ -38,8 +25,6 @@ export const projectLinkTypes = toOptions([
   'article',
   'other',
 ])
-
-export const linkTypes = toOptions(['website', 'github', 'article', 'video', 'other'])
 
 export const socialPlatforms = toOptions([
   'github',

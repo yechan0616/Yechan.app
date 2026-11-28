@@ -5,7 +5,6 @@ import { tags } from '@yechan/cms-types'
 import { isLoggedIn } from 'shared/access/is-logged-in'
 import { visibleOrLoggedIn } from 'shared/access/visible-or-logged-in'
 import { dateWithPrecisionField } from 'shared/fields/date-with-precision'
-import { linksField } from 'shared/fields/links'
 import { timelineTypes } from 'shared/fields/options'
 import { orderField } from 'shared/fields/order'
 import { visibilityField } from 'shared/fields/visibility'
@@ -31,14 +30,12 @@ export const Timeline: CollectionConfig = {
     dateWithPrecisionField(),
     { name: 'type', type: 'select', label: 'Type', options: timelineTypes },
     {
-      type: 'row',
-      fields: [
-        { name: 'organization', type: 'text', label: 'Organization', localized: true },
-        { name: 'result', type: 'text', label: 'Result', localized: true },
-      ],
+      name: 'organization',
+      type: 'text',
+      label: 'Organization',
+      localized: true,
+      admin: { description: 'Shown when Description is empty.' },
     },
-    { name: 'project', type: 'relationship', label: 'Related project', relationTo: 'projects' },
-    linksField(),
     {
       name: 'isHighlighted',
       type: 'checkbox',

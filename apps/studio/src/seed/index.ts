@@ -159,14 +159,10 @@ const seedProfile = async (payload: Payload) => {
     slug: 'profile',
     data: {
       name: content.profile.name,
-      role: content.profile.role,
       tagline: null,
       bio: richText(content.profile.bio),
       email: content.profile.email,
       socialLinks: content.profile.socialLinks.map((link) => ({ ...link })),
-      profileImage: null,
-      bannerImage: null,
-      resume: null,
     },
   })
 }
@@ -178,14 +174,11 @@ const seedSite = async (payload: Payload) => {
       siteName: content.site.name,
       seo: { title: content.site.name, description: content.site.description, ogImage: null },
       favicon: null,
-      footerText: content.site.footer,
     },
   })
-  await payload.updateGlobal({ slug: 'navigation', data: { items: [] } })
 }
 
-const clearUnused = async (payload: Payload) => {
-  await payload.delete({ collection: 'certifications', where: { id: { exists: true } } })
+const clearMedia = async (payload: Payload) => {
   await payload.delete({ collection: 'media', where: { id: { exists: true } } })
 }
 
@@ -195,6 +188,6 @@ await seedTimeline(payload)
 await seedPages(payload, projectIds)
 await seedProfile(payload)
 await seedSite(payload)
-await clearUnused(payload)
+await clearMedia(payload)
 payload.logger.info('Seed complete')
 process.exit(0)

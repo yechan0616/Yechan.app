@@ -94,3 +94,25 @@ jobs:
             -t "$IMAGE:latest" \
             $(printf "$IMAGE@sha256:%s " *)
           docker buildx imagetools inspect "$IMAGE:latest"
+
+  deploy:
+    needs: merge
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, atlas]
+    concurrency:
+      group: deploy-atlas
+      cancel-in-progress: false
+    env:
+      IMAGE_TAG: ${{ github.sha }}
+    steps:
+      - name: Deploy
+        working-directory: /srv/yechan
+        run: bash deploy/scripts/deploy.sh
+
+      - name: Check
+        run: |
+          for path in /en /en/projects /en/history; do
+            code=$(docker run --rm --network ingress curlimages/curl:8.17.0 -s -o /dev/null -w '%{http_code}' -H 'Host: www.yechan.app' "http://npm:80$path")
+            echo "$path $code"
+            [ "$code" = 200 ] || exit 1
+          done

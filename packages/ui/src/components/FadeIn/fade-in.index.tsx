@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 
 import { theme } from '@yechan/theme'
 
@@ -23,19 +23,19 @@ export function FadeIn({ children, index = 0, inView = false }: Props) {
 
   if (inView)
     return (
-      <motion.div
+      <m.div
         initial={hidden}
         whileInView={shown}
         viewport={{ once: true, margin: '0px 0px -10% 0px' }}
         transition={transition}
       >
         {children}
-      </motion.div>
+      </m.div>
     )
 
   return (
-    <motion.div initial={hidden} animate={shown} transition={transition}>
+    <m.div initial={hidden} animate={shown} transition={transition}>
       {children}
-    </motion.div>
+    </m.div>
   )
 }

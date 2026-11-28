@@ -1,10 +1,10 @@
 'use client'
 
 import styled from '@emotion/styled'
-import { motion } from 'framer-motion'
 import Link from 'next/link'
 
 export const Root = styled.nav`
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -15,7 +15,6 @@ export const Root = styled.nav`
 export const Filter = styled(Link, {
   shouldForwardProp: (prop) => !prop.startsWith('$'),
 })<{ $isSelected: boolean }>`
-  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: ${({ theme }) => theme.space[9]};
@@ -33,11 +32,25 @@ export const Filter = styled(Link, {
   }
 `
 
-export const Indicator = styled(motion.span)`
+export const Indicator = styled.span`
   position: absolute;
-  right: 0;
   bottom: ${({ theme }) => theme.space[2]};
   left: 0;
   height: 1px;
-  background: currentColor;
+  background: ${({ theme }) => theme.color.text.primary};
+  opacity: 0;
+  pointer-events: none;
+
+  &[data-ready='true'] {
+    opacity: 1;
+    transition:
+      transform ${({ theme }) => theme.animation.duration.base}s
+        cubic-bezier(${({ theme }) => theme.animation.ease.join(', ')}),
+      width ${({ theme }) => theme.animation.duration.base}s
+        cubic-bezier(${({ theme }) => theme.animation.ease.join(', ')});
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none !important;
+  }
 `

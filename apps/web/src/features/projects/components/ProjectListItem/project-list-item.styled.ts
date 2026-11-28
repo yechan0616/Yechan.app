@@ -1,9 +1,9 @@
 'use client'
 
 import styled from '@emotion/styled'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 
-export const Root = styled(motion.li)`
+export const Root = styled(m.li)`
   display: flex;
   flex-direction: column;
 

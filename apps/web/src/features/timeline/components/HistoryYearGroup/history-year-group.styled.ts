@@ -5,7 +5,7 @@ import styled from '@emotion/styled'
 export const Root = styled.section`
   display: flex;
   flex-direction: column;
-  gap: ${({ theme }) => theme.space[4]};
+  gap: ${({ theme }) => theme.space[3]};
 
   ${({ theme }) => theme.mq.md} {
     flex-direction: row;
@@ -28,7 +28,11 @@ export const Entries = styled.ul`
   flex-direction: column;
   gap: ${({ theme }) => theme.space[6]};
   min-width: 0;
-  padding-left: ${({ theme }) => theme.space[6]};
+  padding-left: ${({ theme }) => theme.space[5]};
   border-left: 1px solid ${({ theme }) => theme.color.border.default};
   list-style: none;
+
+  ${({ theme }) => theme.mq.md} {
+    padding-left: ${({ theme }) => theme.space[6]};
+  }
 `

@@ -15,6 +15,8 @@ export const Wrapper = styled.section<{ $layout: SectionLayout }>`
   ${({ theme, $layout }) =>
     $layout === 'aside' &&
     css`
+      gap: ${theme.space[3]};
+
       ${theme.mq.md} {
         flex-direction: row;
         gap: ${theme.space[6]};

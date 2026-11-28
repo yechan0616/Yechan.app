@@ -10,9 +10,9 @@ export const Wrapper = styled.div`
   width: 100%;
   max-width: calc(${({ theme }) => `${theme.size.content} + ${theme.space[6]} * 2`});
   margin: 0 auto;
-  padding: ${({ theme }) => `${theme.space[16]} ${theme.space[6]}`};
+  padding: ${({ theme }) => `${theme.space[12]} ${theme.space[5]} ${theme.space[16]}`};
 
   ${({ theme }) => theme.mq.md} {
-    padding-top: ${({ theme }) => theme.space[32]};
+    padding: ${({ theme }) => `${theme.space[32]} ${theme.space[6]} ${theme.space[16]}`};
   }
 `

@@ -32,13 +32,14 @@ export function ProjectDetail({ project, locale }: Props) {
   const isOngoing = !project.endDate && project.status === 'in-progress'
 
   const sections = [
-    <BackToProjects key='back' href={`/${locale}/projects`} label={messages.backToProjects} />,
-    <PageIntro
-      key='intro'
-      title={project.title}
-      description={project.tagline}
-      aside={project.status && messages.status[project.status]}
-    />,
+    <S.Header key='header'>
+      <BackToProjects href={`/${locale}/projects`} label={messages.backToProjects} />
+      <PageIntro
+        title={project.title}
+        description={project.tagline}
+        aside={project.status && messages.status[project.status]}
+      />
+    </S.Header>,
     <Section key='info' heading={detail.info} layout='aside'>
       <S.Metadata>
         <MetadataField

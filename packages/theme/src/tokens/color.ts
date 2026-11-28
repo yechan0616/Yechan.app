@@ -27,6 +27,7 @@ export const color = {
     inverse: palette.white,
   },
   border: {
+    subtle: palette.gray100,
     default: palette.gray200,
     strong: palette.gray300,
   },

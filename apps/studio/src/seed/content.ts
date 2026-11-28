@@ -75,7 +75,7 @@ export const projects: ProjectContent[] = [
     slug: 'nextai',
     title: 'NextAI',
     tagline: 'Catch equipment anomalies early with AI.',
-    status: 'in-progress',
+    status: 'completed',
     isFeatured: true,
     year: '2026',
     scope: 'Team Next · 2026 AI Youth Challenge',
@@ -96,7 +96,7 @@ export const projects: ProjectContent[] = [
     slug: 'toast-acs',
     title: 'Toast ACS',
     tagline: 'An access control system that makes tickets impossible to hand over.',
-    status: 'in-progress',
+    status: 'completed',
     isFeatured: true,
     year: '2026',
     scope: '6th Jeonnam Student SW Convergence Hackathon',
@@ -149,13 +149,13 @@ export const timeline: TimelineContent[] = [
   {
     year: '2026',
     title: '2026 AI Youth Challenge',
-    description: 'Building NextAI, an AI-powered predictive maintenance platform, with team Next.',
+    description: 'Built NextAI, an AI-powered predictive maintenance platform, with team Next.',
     type: 'competition',
   },
   {
     year: '2026',
     title: '6th Jeonnam Student SW Convergence Hackathon',
-    description: 'Building Toast ACS, a non-transferable access control system.',
+    description: 'Built Toast ACS, a non-transferable access control system.',
     type: 'hackathon',
   },
   {
@@ -244,5 +244,5 @@ export const timeline: TimelineContent[] = [
 ]
 
 export const now = [
-  'Building Audionce.io, a setup copilot for streamers, and working on NextAI and Toast ACS with my teams.',
+  'Building Audionce.io, a setup copilot for streamers, and Oneday, a simpler way to manage my finances.',
 ]

@@ -18,5 +18,4 @@ export const DisplayName = styled.h1`
 export const Bio = styled.p`
   color: ${({ theme }) => theme.color.text.secondary};
   line-height: ${({ theme }) => theme.font.lineHeight.body};
-  text-wrap: balance;
 `

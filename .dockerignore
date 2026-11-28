@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+**/.turbo
+**/.env
+**/.env*.local
+**/*.tsbuildinfo
+.git
+.github
+.claude
+apps/studio/media
+deploy/.env
+coverage

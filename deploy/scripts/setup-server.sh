@@ -34,10 +34,8 @@ systemctl reload ssh
 
 ufw default deny incoming
 ufw default allow outgoing
+# Public traffic arrives through Cloudflare Tunnel, so only SSH is open
 ufw allow 22/tcp
-ufw allow 80/tcp
-ufw allow 443/tcp
-ufw allow 443/udp
 ufw --force enable
 
 systemctl enable --now fail2ban
@@ -75,6 +73,6 @@ cat <<'DONE'
 Server setup complete. Next, as the deploy user:
   1. Add a read-only deploy key to GitHub if the clone above failed, then clone again.
   2. cp /srv/yechan/deploy/.env.example /srv/yechan/deploy/.env and fill in real values.
-  3. echo <token with read:packages> | docker login ghcr.io -u <github user> --password-stdin
-  4. Point DNS (yechan.app, www, studio) to this server, then run deploy/scripts/deploy.sh.
+  3. docker network create ingress
+  4. Start the edge stack (deploy/edge), then run deploy/scripts/deploy.sh.
 DONE

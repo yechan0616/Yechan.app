@@ -19,7 +19,7 @@ export const globalStyles = (theme: Theme) => css`
   body {
     font-family: ${theme.font.family.sans};
     font-size: ${theme.font.size.md};
-    line-height: ${theme.font.lineHeight.normal};
+    line-height: ${theme.font.lineHeight.body};
     color: ${theme.color.text.primary};
     background: ${theme.color.bg.base};
     -webkit-font-smoothing: antialiased;
@@ -36,6 +36,11 @@ export const globalStyles = (theme: Theme) => css`
   a {
     color: inherit;
     text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid ${theme.color.text.primary};
+    outline-offset: 2px;
   }
 
   button,

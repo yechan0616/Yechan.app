@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     root: path.resolve(dirname, '../..'),
   },
   images: {
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === 'development',
     remotePatterns: [
       {
         protocol: cmsPublicUrl.protocol.replace(':', '') as 'http' | 'https',

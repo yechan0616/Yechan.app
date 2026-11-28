@@ -14,6 +14,7 @@ type LexicalNode = {
 
 type Props = {
   data: unknown
+  spacing?: 'none' | 'md'
 }
 
 const FORMAT = { bold: 1, italic: 2, strikethrough: 4, underline: 8, code: 16 } as const
@@ -81,9 +82,9 @@ const getRoot = (data: unknown) => {
   return root?.children?.length ? root : null
 }
 
-export function RichTextContent({ data }: Props) {
+export function RichTextContent({ data, spacing = 'md' }: Props) {
   const root = getRoot(data)
   if (!root) return null
 
-  return <S.Root>{renderNodes(root.children)}</S.Root>
+  return <S.Root $spacing={spacing}>{renderNodes(root.children)}</S.Root>
 }

@@ -1,0 +1,39 @@
+import * as migration_20261128_051914_initial from './20261128_051914_initial'
+import * as migration_20261128_070012_design_add from './20261128_070012_design_add'
+import * as migration_20261128_070032_design_remove from './20261128_070032_design_remove'
+import * as migration_20261128_071741_fix_project_status_enum from './20261128_071741_fix_project_status_enum'
+import * as migration_20261128_072842_remove_ko_locale from './20261128_072842_remove_ko_locale'
+import * as migration_20261128_074551_timeline_remove_page_size from './20261128_074551_timeline_remove_page_size'
+
+export const migrations = [
+  {
+    up: migration_20261128_051914_initial.up,
+    down: migration_20261128_051914_initial.down,
+    name: '20261128_051914_initial',
+  },
+  {
+    up: migration_20261128_070012_design_add.up,
+    down: migration_20261128_070012_design_add.down,
+    name: '20261128_070012_design_add',
+  },
+  {
+    up: migration_20261128_070032_design_remove.up,
+    down: migration_20261128_070032_design_remove.down,
+    name: '20261128_070032_design_remove',
+  },
+  {
+    up: migration_20261128_071741_fix_project_status_enum.up,
+    down: migration_20261128_071741_fix_project_status_enum.down,
+    name: '20261128_071741_fix_project_status_enum',
+  },
+  {
+    up: migration_20261128_072842_remove_ko_locale.up,
+    down: migration_20261128_072842_remove_ko_locale.down,
+    name: '20261128_072842_remove_ko_locale',
+  },
+  {
+    up: migration_20261128_074551_timeline_remove_page_size.up,
+    down: migration_20261128_074551_timeline_remove_page_size.down,
+    name: '20261128_074551_timeline_remove_page_size',
+  },
+]

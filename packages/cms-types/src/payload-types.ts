@@ -68,6 +68,10 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
+    projects: Project;
+    skills: Skill;
+    timeline: Timeline;
+    certifications: Certification;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -78,6 +82,10 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    skills: SkillsSelect<false> | SkillsSelect<true>;
+    timeline: TimelineSelect<false> | TimelineSelect<true>;
+    certifications: CertificationsSelect<false> | CertificationsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -88,10 +96,18 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('ko' | 'en') | ('ko' | 'en')[];
-  globals: {};
-  globalsSelect: {};
-  locale: 'ko' | 'en';
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | 'en' | 'en'[];
+  globals: {
+    profile: Profile;
+    siteSettings: SiteSetting;
+    navigation: Navigation;
+  };
+  globalsSelect: {
+    profile: ProfileSelect<false> | ProfileSelect<true>;
+    siteSettings: SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
+  };
+  locale: 'en';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -127,21 +143,134 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * URL에 쓰이는 이름. 비워 두면 제목으로 만들어집니다.
+   * Used in the URL. Generated from the title when empty.
    */
   slug: string;
-  layout?: RichTextBlock[] | null;
+  layout?:
+    | (HeroBlock | PageIntroBlock | OverviewBlock | RichTextBlock | ContactBlock | ProjectListBlock | TimelineBlock)[]
+    | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    ogImage?: (number | null) | Media;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RichTextBlock".
+ * via the `definition` "HeroBlock".
  */
-export interface RichTextBlock {
-  heading?: string | null;
-  content?: {
+export interface HeroBlock {
+  /**
+   * e.g. projects → links to #projects
+   */
+  anchorId?: string | null;
+  isVisible?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'hero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PageIntroBlock".
+ */
+export interface PageIntroBlock {
+  /**
+   * Hidden when empty. e.g. Back to home
+   */
+  backLabel?: string | null;
+  /**
+   * Path without locale. e.g. / , /projects
+   */
+  backHref?: string | null;
+  title: string;
+  description?: string | null;
+  /**
+   * e.g. projects → links to #projects
+   */
+  anchorId?: string | null;
+  isVisible?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'pageIntro';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OverviewBlock".
+ */
+export interface OverviewBlock {
+  sections?:
+    | {
+        heading?: string | null;
+        source?: ('featuredProjects' | 'projects' | 'timeline') | null;
+        limit?: number | null;
+        projects?: (number | Project)[] | null;
+        /**
+         * Hidden when empty.
+         */
+        viewAllLabel?: string | null;
+        /**
+         * Path without locale. e.g. /projects
+         */
+        viewAllHref?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * e.g. projects → links to #projects
+   */
+  anchorId?: string | null;
+  isVisible?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'overview';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: number;
+  title: string;
+  /**
+   * Used in the URL. Generated from the title when empty.
+   */
+  slug: string;
+  tagline?: string | null;
+  thumbnail?: (number | null) | Media;
+  date?: string | null;
+  endDate?: string | null;
+  datePrecision?: ('year' | 'month' | 'day') | null;
+  status?: ('in-progress' | 'completed' | 'maintained' | 'archived') | null;
+  type?: ('work' | 'personal' | 'team' | 'hackathon' | 'competition' | 'other') | null;
+  role?: string | null;
+  team?: string | null;
+  stack?: (number | Skill)[] | null;
+  links?:
+    | {
+        type?: ('website' | 'github' | 'app-store' | 'play-store' | 'demo' | 'video' | 'article' | 'other') | null;
+        label?: string | null;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  scope?: string | null;
+  summary?: string | null;
+  /**
+   * Small caption under the stack
+   */
+  stackNote?: string | null;
+  processSteps?:
+    | {
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  designFocus?: string | null;
+  body?: {
     root: {
       type: string;
       children: {
@@ -156,14 +285,19 @@ export interface RichTextBlock {
     };
     [k: string]: unknown;
   } | null;
+  gallery?: (number | Media)[] | null;
+  isFeatured?: boolean | null;
   /**
-   * 예: projects → #projects 로 이동
+   * Lower numbers appear first.
    */
-  anchorId?: string | null;
+  order?: number | null;
+  /**
+   * Hides from the site without deleting.
+   */
   isVisible?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'richText';
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -210,6 +344,221 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "skills".
+ */
+export interface Skill {
+  id: number;
+  name: string;
+  /**
+   * Used in the URL. Generated from the title when empty.
+   */
+  slug: string;
+  icon?: (number | null) | Media;
+  category?:
+    | (
+        | 'language'
+        | 'frontend'
+        | 'backend'
+        | 'database'
+        | 'mobile'
+        | 'devops'
+        | 'design'
+        | 'hardware'
+        | 'tool'
+        | 'other'
+      )
+    | null;
+  isPrimary?: boolean | null;
+  /**
+   * Turn off if only used in project stacks.
+   */
+  showInSkills?: boolean | null;
+  url?: string | null;
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  /**
+   * Hides from the site without deleting.
+   */
+  isVisible?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBlock".
+ */
+export interface RichTextBlock {
+  heading?: string | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * e.g. projects → links to #projects
+   */
+  anchorId?: string | null;
+  isVisible?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'richText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactBlock".
+ */
+export interface ContactBlock {
+  heading?: string | null;
+  text?: string | null;
+  showEmail?: boolean | null;
+  showSocialLinks?: boolean | null;
+  /**
+   * e.g. projects → links to #projects
+   */
+  anchorId?: string | null;
+  isVisible?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contact';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectListBlock".
+ */
+export interface ProjectListBlock {
+  heading?: string | null;
+  source?: ('all' | 'featured' | 'manual') | null;
+  pageSize?: number | null;
+  projects?: (number | Project)[] | null;
+  /**
+   * e.g. projects → links to #projects
+   */
+  anchorId?: string | null;
+  isVisible?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'projectList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimelineBlock".
+ */
+export interface TimelineBlock {
+  heading?: string | null;
+  /**
+   * All when empty
+   */
+  types?:
+    | (
+        | 'work'
+        | 'education'
+        | 'award'
+        | 'hackathon'
+        | 'competition'
+        | 'certification'
+        | 'project'
+        | 'activity'
+        | 'learning'
+        | 'milestone'
+        | 'other'
+      )[]
+    | null;
+  /**
+   * e.g. projects → links to #projects
+   */
+  anchorId?: string | null;
+  isVisible?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'timeline';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "timeline".
+ */
+export interface Timeline {
+  id: number;
+  title: string;
+  description?: string | null;
+  date?: string | null;
+  endDate?: string | null;
+  datePrecision?: ('year' | 'month' | 'day') | null;
+  type?:
+    | (
+        | 'work'
+        | 'education'
+        | 'award'
+        | 'hackathon'
+        | 'competition'
+        | 'certification'
+        | 'project'
+        | 'activity'
+        | 'learning'
+        | 'milestone'
+        | 'other'
+      )
+    | null;
+  organization?: string | null;
+  result?: string | null;
+  project?: (number | null) | Project;
+  links?:
+    | {
+        type?: ('website' | 'github' | 'article' | 'video' | 'other') | null;
+        label?: string | null;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  isHighlighted?: boolean | null;
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  /**
+   * Hides from the site without deleting.
+   */
+  isVisible?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "certifications".
+ */
+export interface Certification {
+  id: number;
+  name: string;
+  issuer?: string | null;
+  level?: string | null;
+  issuedAt?: string | null;
+  expiresAt?: string | null;
+  credentialId?: string | null;
+  url?: string | null;
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  /**
+   * Hides from the site without deleting.
+   */
+  isVisible?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -264,6 +613,22 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pages';
         value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'skills';
+        value: number | Skill;
+      } | null)
+    | ({
+        relationTo: 'timeline';
+        value: number | Timeline;
+      } | null)
+    | ({
+        relationTo: 'certifications';
+        value: number | Certification;
       } | null)
     | ({
         relationTo: 'media';
@@ -325,11 +690,69 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
+        hero?: T | HeroBlockSelect<T>;
+        pageIntro?: T | PageIntroBlockSelect<T>;
+        overview?: T | OverviewBlockSelect<T>;
         richText?: T | RichTextBlockSelect<T>;
+        contact?: T | ContactBlockSelect<T>;
+        projectList?: T | ProjectListBlockSelect<T>;
+        timeline?: T | TimelineBlockSelect<T>;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ogImage?: T;
       };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock_select".
+ */
+export interface HeroBlockSelect<T extends boolean = true> {
+  anchorId?: T;
+  isVisible?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PageIntroBlock_select".
+ */
+export interface PageIntroBlockSelect<T extends boolean = true> {
+  backLabel?: T;
+  backHref?: T;
+  title?: T;
+  description?: T;
+  anchorId?: T;
+  isVisible?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OverviewBlock_select".
+ */
+export interface OverviewBlockSelect<T extends boolean = true> {
+  sections?:
+    | T
+    | {
+        heading?: T;
+        source?: T;
+        limit?: T;
+        projects?: T;
+        viewAllLabel?: T;
+        viewAllHref?: T;
+        id?: T;
+      };
+  anchorId?: T;
+  isVisible?: T;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -342,6 +765,153 @@ export interface RichTextBlockSelect<T extends boolean = true> {
   isVisible?: T;
   id?: T;
   blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactBlock_select".
+ */
+export interface ContactBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  showEmail?: T;
+  showSocialLinks?: T;
+  anchorId?: T;
+  isVisible?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectListBlock_select".
+ */
+export interface ProjectListBlockSelect<T extends boolean = true> {
+  heading?: T;
+  source?: T;
+  pageSize?: T;
+  projects?: T;
+  anchorId?: T;
+  isVisible?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimelineBlock_select".
+ */
+export interface TimelineBlockSelect<T extends boolean = true> {
+  heading?: T;
+  types?: T;
+  anchorId?: T;
+  isVisible?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  tagline?: T;
+  thumbnail?: T;
+  date?: T;
+  endDate?: T;
+  datePrecision?: T;
+  status?: T;
+  type?: T;
+  role?: T;
+  team?: T;
+  stack?: T;
+  links?:
+    | T
+    | {
+        type?: T;
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  scope?: T;
+  summary?: T;
+  stackNote?: T;
+  processSteps?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  designFocus?: T;
+  body?: T;
+  gallery?: T;
+  isFeatured?: T;
+  order?: T;
+  isVisible?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "skills_select".
+ */
+export interface SkillsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  icon?: T;
+  category?: T;
+  isPrimary?: T;
+  showInSkills?: T;
+  url?: T;
+  order?: T;
+  isVisible?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "timeline_select".
+ */
+export interface TimelineSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  date?: T;
+  endDate?: T;
+  datePrecision?: T;
+  type?: T;
+  organization?: T;
+  result?: T;
+  project?: T;
+  links?:
+    | T
+    | {
+        type?: T;
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  isHighlighted?: T;
+  order?: T;
+  isVisible?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "certifications_select".
+ */
+export interface CertificationsSelect<T extends boolean = true> {
+  name?: T;
+  issuer?: T;
+  level?: T;
+  issuedAt?: T;
+  expiresAt?: T;
+  credentialId?: T;
+  url?: T;
+  order?: T;
+  isVisible?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -458,6 +1028,154 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "profile".
+ */
+export interface Profile {
+  id: number;
+  name: string;
+  role?: string | null;
+  tagline?: string | null;
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  profileImage?: (number | null) | Media;
+  /**
+   * Hidden when empty.
+   */
+  bannerImage?: (number | null) | Media;
+  email?: string | null;
+  socialLinks?:
+    | {
+        type?: ('github' | 'instagram' | 'linkedin' | 'x' | 'youtube' | 'blog' | 'email' | 'other') | null;
+        label?: string | null;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  resume?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "siteSettings".
+ */
+export interface SiteSetting {
+  id: number;
+  siteName?: string | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    ogImage?: (number | null) | Media;
+  };
+  favicon?: (number | null) | Media;
+  /**
+   * {year} becomes the current year. e.g. © {year} Yechan Moon
+   */
+  footerText?: string | null;
+  showLastUpdated?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  items?:
+    | {
+        label: string;
+        type?: ('page' | 'anchor' | 'external') | null;
+        page?: (number | null) | Page;
+        anchor?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  showLocaleSwitcher?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "profile_select".
+ */
+export interface ProfileSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  tagline?: T;
+  bio?: T;
+  profileImage?: T;
+  bannerImage?: T;
+  email?: T;
+  socialLinks?:
+    | T
+    | {
+        type?: T;
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  resume?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "siteSettings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  siteName?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ogImage?: T;
+      };
+  favicon?: T;
+  footerText?: T;
+  showLastUpdated?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        anchor?: T;
+        url?: T;
+        id?: T;
+      };
+  showLocaleSwitcher?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

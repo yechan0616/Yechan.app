@@ -19,13 +19,13 @@ const formatSlug =
 export const slugField = (source = 'title'): TextField => ({
   name: 'slug',
   type: 'text',
-  label: '슬러그',
+  label: 'Slug',
   required: true,
   unique: true,
   index: true,
   admin: {
     position: 'sidebar',
-    description: 'URL에 쓰이는 이름. 비워 두면 제목으로 만들어집니다.',
+    description: 'Used in the URL. Generated from the title when empty.',
   },
   hooks: { beforeValidate: [formatSlug(source)] },
 })

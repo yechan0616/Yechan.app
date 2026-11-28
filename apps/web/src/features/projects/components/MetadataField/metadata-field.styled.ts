@@ -19,7 +19,6 @@ export const Value = styled.dd`
   flex: 1;
   min-width: 0;
   color: ${({ theme }) => theme.color.text.secondary};
-  overflow-wrap: anywhere;
 
   a {
     text-decoration: underline;

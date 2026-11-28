@@ -23,6 +23,9 @@ export const globalStyles = (theme: Theme) => css`
     color: ${theme.color.text.primary};
     background: ${theme.color.bg.base};
     -webkit-font-smoothing: antialiased;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+    word-break: keep-all;
   }
 
   img,

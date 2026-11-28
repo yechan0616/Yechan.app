@@ -9,10 +9,6 @@ export const Root = styled.div<{ $spacing: 'none' | 'md' }>`
   color: ${({ theme }) => theme.color.text.secondary};
   line-height: ${({ theme }) => theme.font.lineHeight.body};
 
-  p {
-    text-wrap: balance;
-  }
-
   h2,
   h3,
   h4 {

@@ -22,7 +22,6 @@ export const Title = styled.h3`
   font-size: ${({ theme }) => theme.font.size.sm};
   font-weight: ${({ theme }) => theme.font.weight.regular};
   line-height: ${({ theme }) => theme.font.lineHeight.title};
-  overflow-wrap: anywhere;
 
   ${({ theme }) => theme.mq.md} {
     min-height: ${({ theme }) => theme.size.summary.title};
@@ -43,8 +42,6 @@ export const Description = styled.p<{ $isClamped: boolean }>`
   color: ${({ theme }) => theme.color.text.muted};
   font-size: ${({ theme }) => theme.font.size.sm};
   line-height: ${({ theme }) => theme.font.lineHeight.summary};
-  text-wrap: balance;
-  overflow-wrap: anywhere;
 
   ${({ theme }) => theme.mq.md} {
     min-height: ${({ theme }) => theme.size.summary.description};

@@ -1,5 +1,6 @@
 'use client'
 
+import { css } from '@emotion/react'
 import styled from '@emotion/styled'
 
 export const Root = styled.div`
@@ -30,11 +31,20 @@ export const Title = styled.h3`
   }
 `
 
-export const Description = styled.p`
+export const Description = styled.p<{ $isClamped: boolean }>`
   min-height: ${({ theme }) => theme.size.summary.description};
   color: ${({ theme }) => theme.color.text.muted};
   font-size: ${({ theme }) => theme.font.size.sm};
   line-height: ${({ theme }) => theme.font.lineHeight.summary};
   text-wrap: balance;
   overflow-wrap: anywhere;
+
+  ${({ $isClamped }) =>
+    $isClamped &&
+    css`
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    `}
 `

@@ -60,7 +60,12 @@ export async function Overview({ locale, anchorId, sections }: BlockProps<Overvi
             <S.Items>
               {items.map((item) => (
                 <li key={item.id}>
-                  <Summary title={item.title} href={item.href} description={item.description} />
+                  <Summary
+                    title={item.title}
+                    href={item.href}
+                    description={item.description}
+                    isClamped
+                  />
                 </li>
               ))}
             </S.Items>

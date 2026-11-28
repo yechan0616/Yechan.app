@@ -9,7 +9,7 @@ type Options = {
   tags: string[]
 }
 
-export class CmsError extends Error {
+class CmsError extends Error {
   constructor(
     readonly status: number,
     path: string,

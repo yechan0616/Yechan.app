@@ -6,7 +6,7 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**"],
-      "env": ["NEXT_PUBLIC_SITE_URL", "CMS_PUBLIC_URL"],
+      "env": ["NEXT_PUBLIC_SITE_URL"],
       "passThroughEnv": [
         "CMS_URL",
         "REVALIDATE_SECRET",

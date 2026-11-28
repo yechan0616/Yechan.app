@@ -18,7 +18,7 @@ import { ProjectStatusFilters } from '../ProjectStatusFilters/project-status-fil
 
 import * as S from './project-results.styled'
 
-export type ProjectItem = {
+type ProjectItem = {
   id: number
   title: string
   href: string

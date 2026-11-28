@@ -6,6 +6,6 @@ import { cmsFetch } from 'shared/lib/cms/client'
 
 export const getProfile = (locale: Locale) =>
   cmsFetch<Profile>('/api/globals/profile', {
-    query: { locale, depth: 1 },
-    tags: [tags.global('profile'), tags.media],
+    query: { locale, depth: 0 },
+    tags: [tags.global('profile')],
   })

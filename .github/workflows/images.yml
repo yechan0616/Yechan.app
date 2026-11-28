@@ -38,7 +38,6 @@ jobs:
           push: true
           build-args: |
             NEXT_PUBLIC_SITE_URL=${{ vars.WEB_URL || 'https://www.yechan.app' }}
-            CMS_PUBLIC_URL=${{ vars.STUDIO_URL || 'https://studio.yechan.app' }}
           tags: |
             ghcr.io/${{ github.repository_owner }}/yechan-${{ matrix.app }}:${{ github.sha }}
             ghcr.io/${{ github.repository_owner }}/yechan-${{ matrix.app }}:latest

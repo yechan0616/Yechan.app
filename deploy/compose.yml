@@ -23,7 +23,6 @@ services:
     restart: unless-stopped
     environment:
       CMS_URL: http://studio:3001
-      CMS_PUBLIC_URL: ${STUDIO_URL}
       NEXT_PUBLIC_SITE_URL: ${WEB_URL}
       REVALIDATE_SECRET: ${REVALIDATE_SECRET}
     healthcheck:

@@ -15,10 +15,8 @@ RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
   pnpm install --frozen-lockfile
 COPY --from=prune /app/out/full/ .
 ARG NEXT_PUBLIC_SITE_URL=https://www.yechan.app
-ARG CMS_PUBLIC_URL=https://studio.yechan.app
 # Build-only placeholders; real values come from deploy/.env at runtime
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
-  CMS_PUBLIC_URL=$CMS_PUBLIC_URL \
   CMS_URL=http://studio:3001 \
   REVALIDATE_SECRET=build-only
 RUN pnpm turbo run build --filter=@yechan/web

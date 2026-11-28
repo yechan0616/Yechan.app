@@ -12,7 +12,28 @@ export const Users: CollectionConfig = {
     update: isLoggedIn,
     delete: isLoggedIn,
   },
-  // TODO: replace with passkey auth
   auth: true,
-  fields: [],
+  hooks: {
+    beforeDelete: [
+      async ({ id, req }) => {
+        await req.payload.delete({
+          collection: 'passkeys',
+          where: { user: { equals: id } },
+          overrideAccess: true,
+          req,
+        })
+      },
+    ],
+  },
+  fields: [
+    {
+      name: 'passkeys',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '/features/auth/components/PasskeyManager/passkey-manager.index#PasskeyManager',
+        },
+      },
+    },
+  ],
 }

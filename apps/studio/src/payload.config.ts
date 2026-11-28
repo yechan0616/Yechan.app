@@ -8,7 +8,7 @@ import sharp from 'sharp'
 
 import { defaultLocale, locales } from '@yechan/cms-types'
 
-import { Users } from 'features/auth'
+import { PasskeyChallenges, passkeyEndpoints, Passkeys, Users } from 'features/auth'
 import { Media } from 'features/media'
 import { Pages } from 'features/pages'
 import { Profile } from 'features/profile'
@@ -25,6 +25,9 @@ export default buildConfig({
   routes: { admin: '/' },
   admin: {
     user: Users.slug,
+    components: {
+      afterLogin: ['/features/auth/components/PasskeyLogin/passkey-login.index#PasskeyLogin'],
+    },
     importMap: {
       baseDir: dirname,
       importMapFile: path.resolve(dirname, 'app/(payload)/importMap.js'),
@@ -32,7 +35,8 @@ export default buildConfig({
   },
   cors: [env.webUrl],
   csrf: [env.webUrl],
-  collections: [Pages, Projects, Skills, Timeline, Media, Users],
+  collections: [Pages, Projects, Skills, Timeline, Media, Users, Passkeys, PasskeyChallenges],
+  endpoints: passkeyEndpoints,
   globals: [Profile, SiteSettings],
   localization: {
     locales: locales.map((code) => ({ code, label: code.toUpperCase() })),

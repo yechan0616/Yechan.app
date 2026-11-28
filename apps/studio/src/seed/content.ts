@@ -10,6 +10,7 @@ type ProjectContent = {
   stack: string[]
   repository?: string
   website?: string
+  stackNote?: string
   processSteps?: { title: string; description: string }[]
 }
 
@@ -101,8 +102,35 @@ export const projects: ProjectContent[] = [
     year: '2026',
     scope: '6th Jeonnam Student SW Convergence Hackathon',
     summary:
-      'A non-transferable access control system, built for the 6th Jeonnam Student SW Convergence Hackathon.',
-    stack: ['Next.js', 'React', 'Emotion', 'Framer Motion', 'Spring Boot', 'PostgreSQL', 'ESP32'],
+      'An access control system where tickets cannot be handed over. Instead of showing a QR code on screen, the visitor’s phone asks the server for entry directly, and each ticket stays locked to the device it was first registered on.',
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Emotion',
+      'Framer Motion',
+      'Spring Boot',
+      'Java',
+      'PostgreSQL',
+      'ESP32',
+      'Docker',
+    ],
+    stackNote: 'Visitor & admin apps, Spring Boot API, ESP32 gate hardware',
+    repository: 'https://github.com/yechan0616/Toast-ACS',
+    processSteps: [
+      {
+        title: '01 · Register',
+        description: 'Request a ticket and register the phone with an auth code.',
+      },
+      {
+        title: '02 · Enter',
+        description: 'The phone asks the server for entry at each gate checkpoint.',
+      },
+      {
+        title: '03 · Manage',
+        description: 'Admins watch live occupancy, approve requests, and open gates.',
+      },
+    ],
   },
   {
     slug: 'yechan-app',
@@ -114,7 +142,19 @@ export const projects: ProjectContent[] = [
     scope: 'Personal portfolio',
     summary:
       'My personal portfolio. Every page, project, and history entry is managed from a CMS, so updates go live without a rebuild.',
-    stack: ['Next.js', 'React', 'TypeScript', 'Emotion', 'Framer Motion'],
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Emotion',
+      'Framer Motion',
+      'Payload CMS',
+      'PostgreSQL',
+      'Turborepo',
+      'Docker',
+    ],
+    stackNote: 'Turborepo monorepo · public site and Payload CMS studio',
+    repository: 'https://github.com/yechan0616/Yechan.app',
     website: 'https://www.yechan.app',
   },
   {
@@ -127,6 +167,53 @@ export const projects: ProjectContent[] = [
     scope: 'Personal project',
     summary: 'A personal project: designing and building a simpler personal finance app on my own.',
     stack: ['Expo', 'React Native', 'TypeScript', 'Emotion'],
+  },
+  {
+    slug: 'toast-meal',
+    title: 'Toast Meal',
+    tagline: 'School menus, visualized with AI.',
+    status: 'completed',
+    isFeatured: false,
+    year: '2025',
+    scope: 'Team project · SNU SCSC Hackathon',
+    summary: 'A team project built at the SNU SCSC hackathon.',
+    stack: [],
+  },
+  {
+    slug: 'e-drive',
+    title: 'E-Drive',
+    tagline: 'Road monitoring with the CCTV that is already there.',
+    status: 'completed',
+    isFeatured: false,
+    year: '2025',
+    scope: 'Jeonnam SW·AI Coding Robot Competition',
+    summary:
+      'Turns existing security CCTV into a road-management ecosystem that detects road conditions without new hardware.',
+    stack: [],
+  },
+  {
+    slug: 'animal-emotion-translator',
+    title: 'Animal Emotion Translator',
+    tagline: 'Reads animal feelings from their sounds.',
+    status: 'completed',
+    isFeatured: false,
+    year: '2025',
+    scope: '5th Jeonnam Student SW Convergence Hackathon',
+    summary: 'An emotion translator that reads animal feelings from their sounds.',
+    stack: [],
+  },
+  {
+    slug: 'naju-travel',
+    title: 'Naju Travel',
+    tagline: 'A travel app for Naju with an event calendar and QR stamps.',
+    status: 'completed',
+    isFeatured: false,
+    year: '2024',
+    scope: 'Team project',
+    summary:
+      'A travel app for Naju with an event calendar and a QR stamp challenge for historic sites.',
+    stack: ['Next.js', 'TypeScript', 'Prisma'],
+    repository: 'https://github.com/The-Toast-Dev/naju_client',
   },
 ]
 

@@ -25,6 +25,7 @@ const messages = {
       period: 'Period',
       scope: 'Scope',
       source: 'Source',
+      website: 'Website',
       notSpecified: 'Not specified',
       present: 'Present',
       noSource: 'Repository link not provided',

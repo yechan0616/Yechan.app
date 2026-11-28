@@ -10,6 +10,7 @@ type ProjectContent = {
   stack: string[]
   repository?: string
   website?: string
+  processSteps?: { title: string; description: string }[]
 }
 
 type TimelineContent = {
@@ -50,16 +51,25 @@ export const profile = {
 
 export const projects: ProjectContent[] = [
   {
-    slug: 'linect',
-    title: 'LINECT',
-    tagline: 'A stablecoin-powered borderless USD finance platform',
+    slug: 'audionce',
+    title: 'Audionce.io',
+    tagline: 'Broadcast, Refined. A setup copilot for streamers.',
     status: 'in-progress',
     isFeatured: false,
     year: '2026',
-    scope: 'Website & operations dashboard',
+    scope: 'Frontend & backend',
     summary:
-      'Building the website and operations dashboard for a stablecoin-powered USD finance platform, as a frontend developer at LINECT Tech.',
-    stack: ['Next.js', 'React', 'TypeScript', 'Emotion', 'Framer Motion', 'Turborepo'],
+      'Find the right settings for your gear and streaming platform. Build your setup checklist, measure your upload speed, and get your OBS profile in the audionce app. Now in beta.',
+    stack: [],
+    website: 'https://www.audionce.io',
+    processSteps: [
+      { title: '01 · Pick', description: 'Pick your gear, your platform, and your PC.' },
+      {
+        title: '02 · Set up',
+        description: 'Follow a step-by-step checklist with the exact values to enter.',
+      },
+      { title: '03 · Import', description: 'Import the OBS profile the copilot prepares.' },
+    ],
   },
   {
     slug: 'nextai',
@@ -125,10 +135,16 @@ export const skills = [...new Set(projects.flatMap((project) => project.stack))]
 export const timeline: TimelineContent[] = [
   {
     year: '2026',
+    title: 'Audionce.io',
+    description: 'Frontend & Backend Developer',
+    type: 'work',
+    isHighlighted: true,
+  },
+  {
+    year: '2026',
     title: 'LINECT Tech',
     description: 'Frontend developer',
     type: 'work',
-    isHighlighted: true,
   },
   {
     year: '2026',
@@ -193,13 +209,6 @@ export const timeline: TimelineContent[] = [
   },
   {
     year: '2024',
-    title: 'Jeonnam Energy High School',
-    description: 'Entered high school',
-    type: 'education',
-    isHighlighted: true,
-  },
-  {
-    year: '2024',
     title: 'Naju Travel',
     description:
       'A team project: a travel app for Naju with an event calendar and a QR stamp challenge for historic sites.',
@@ -230,9 +239,10 @@ export const timeline: TimelineContent[] = [
     title: 'Started coding',
     description: 'Wrote my first lines of code in the third grade.',
     type: 'milestone',
+    isHighlighted: true,
   },
 ]
 
 export const now = [
-  'Building the website and operations dashboard at LINECT Tech, and working on NextAI and Toast ACS with my teams.',
+  'Building Audionce.io, a setup copilot for streamers, and working on NextAI and Toast ACS with my teams.',
 ]

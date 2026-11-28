@@ -10,6 +10,12 @@ import { MetadataField } from '../MetadataField/metadata-field.index'
 
 import * as S from './project-detail.styled'
 
+const ExternalLink = ({ url, label }: { url: string; label?: string | null }) => (
+  <a href={url} target='_blank' rel='noopener noreferrer'>
+    {label || url.replace(/^https?:\/\/(www\.)?/, '')}
+  </a>
+)
+
 type Props = {
   project: Project
   locale: Locale
@@ -19,6 +25,7 @@ export function ProjectDetail({ project, locale }: Props) {
   const messages = getProjectMessages(locale)
   const { detail } = messages
   const source = project.links?.find((link) => link.type === 'github')
+  const website = project.links?.find((link) => link.type === 'website')
   const skills = (project.stack ?? []).map(asDoc).filter((skill) => skill !== null)
   const steps = project.processSteps ?? []
   const period = formatPeriod(locale, project.date, project.endDate, project.datePrecision)
@@ -39,17 +46,10 @@ export function ProjectDetail({ project, locale }: Props) {
           value={period ? `${period}${isOngoing ? `–${detail.present}` : ''}` : detail.notSpecified}
         />
         {project.scope && <MetadataField label={detail.scope} value={project.scope} />}
+        {website && <MetadataField label={detail.website} value={<ExternalLink {...website} />} />}
         <MetadataField
           label={detail.source}
-          value={
-            source ? (
-              <a href={source.url} target='_blank' rel='noopener noreferrer'>
-                {source.label || source.url.replace(/^https?:\/\//, '')}
-              </a>
-            ) : (
-              detail.noSource
-            )
-          }
+          value={source ? <ExternalLink {...source} /> : detail.noSource}
         />
       </S.Metadata>
     </Section>,

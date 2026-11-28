@@ -105,7 +105,7 @@ const seedPages = async (payload: Payload, projectIds: Map<string, number>) => {
         {
           heading: 'Building',
           source: 'projects',
-          projects: [projectIds.get('linect')].filter((id) => id !== undefined),
+          projects: [projectIds.get('audionce')].filter((id) => id !== undefined),
           limit: 1,
         },
         {

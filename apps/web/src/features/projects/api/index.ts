@@ -1,1 +1,1 @@
-export { getProjectBySlug, getProjects, getProjectsByIds } from './get-projects'
+export { getProjectBySlug, getProjectEntries, getProjects, getProjectsByIds } from './get-projects'

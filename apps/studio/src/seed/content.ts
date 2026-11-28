@@ -12,6 +12,7 @@ type ProjectContent = {
   website?: string
   stackNote?: string
   processSteps?: { title: string; description: string }[]
+  designFocus?: string
 }
 
 type TimelineContent = {
@@ -71,6 +72,8 @@ export const projects: ProjectContent[] = [
       },
       { title: '03 · Import', description: 'Import the OBS profile the copilot prepares.' },
     ],
+    designFocus:
+      'Keep every step concrete: exact values instead of vague advice, and a clear label on anything that has not been reviewed yet.',
   },
   {
     slug: 'nextai',
@@ -92,6 +95,14 @@ export const projects: ProjectContent[] = [
       'PostgreSQL',
       'Python',
     ],
+    stackNote: 'Web dashboard, mobile app, Spring Boot API & Python models',
+    processSteps: [
+      { title: '01 · Collect', description: 'Gather sensor data from equipment on site.' },
+      { title: '02 · Detect', description: 'Spot anomalies with AI before they become failures.' },
+      { title: '03 · Act', description: 'Alert the team so maintenance happens early.' },
+    ],
+    designFocus:
+      'Show what needs attention first, and explain every alert in plain language so the next action is obvious.',
   },
   {
     slug: 'toast-acs',
@@ -131,6 +142,8 @@ export const projects: ProjectContent[] = [
         description: 'Admins watch live occupancy, approve requests, and open gates.',
       },
     ],
+    designFocus:
+      'Make every state obvious at the gate: ready to enter, waiting for approval, or denied, with the reason shown right away.',
   },
   {
     slug: 'yechan-app',
@@ -156,6 +169,13 @@ export const projects: ProjectContent[] = [
     stackNote: 'Turborepo monorepo · public site and Payload CMS studio',
     repository: 'https://github.com/yechan0616/Yechan.app',
     website: 'https://www.yechan.app',
+    processSteps: [
+      { title: '01 · Write', description: 'Edit pages, projects, and history in the studio.' },
+      { title: '02 · Save', description: 'Saving clears only the cached pages that changed.' },
+      { title: '03 · Publish', description: 'The next visit shows the update, with no rebuild.' },
+    ],
+    designFocus:
+      'Keep only what matters: one quiet column, plain type, and motion that never gets in the way.',
   },
   {
     slug: 'oneday',
@@ -167,6 +187,14 @@ export const projects: ProjectContent[] = [
     scope: 'Personal project',
     summary: 'A personal project: designing and building a simpler personal finance app on my own.',
     stack: ['Expo', 'React Native', 'TypeScript', 'Emotion'],
+    stackNote: 'Mobile app built with Expo',
+    processSteps: [
+      { title: '01 · Record', description: 'Log an expense in a few taps.' },
+      { title: '02 · Review', description: 'See the day’s spending at a glance.' },
+      { title: '03 · Reflect', description: 'Check monthly totals by category.' },
+    ],
+    designFocus:
+      'Fast entry comes first. Numbers stay large and readable, and fixing a mistake is always one tap away.',
   },
   {
     slug: 'toast-meal',
@@ -176,8 +204,16 @@ export const projects: ProjectContent[] = [
     isFeatured: false,
     year: '2025',
     scope: 'Team project · SNU SCSC Hackathon',
-    summary: 'A team project built at the SNU SCSC hackathon.',
+    summary:
+      'A team project built at the SNU SCSC hackathon. It shows school menus with AI-generated meal images, so students can see what is for lunch at a glance.',
     stack: [],
+    processSteps: [
+      { title: '01 · Choose', description: 'Pick a school and a date.' },
+      { title: '02 · Browse', description: 'See the menu with an AI-generated meal image.' },
+      { title: '03 · Check', description: 'Read the written menu for the exact dishes.' },
+    ],
+    designFocus:
+      'Keep the school and date visible, and make it clear which images are AI previews rather than real photos.',
   },
   {
     slug: 'e-drive',
@@ -188,8 +224,15 @@ export const projects: ProjectContent[] = [
     year: '2025',
     scope: 'Jeonnam SW·AI Coding Robot Competition',
     summary:
-      'Turns existing security CCTV into a road-management ecosystem that detects road conditions without new hardware.',
+      'Turns existing security CCTV into a road-management ecosystem that detects road conditions without new hardware, built for the Jeonnam SW·AI Coding Robot Competition.',
     stack: [],
+    processSteps: [
+      { title: '01 · Connect', description: 'Use the security CCTV that is already installed.' },
+      { title: '02 · Detect', description: 'Read road conditions from the video feed.' },
+      { title: '03 · Report', description: 'Share what was found with the people who fix roads.' },
+    ],
+    designFocus:
+      'No new hardware: the value comes from cameras that are already on the street, so it can spread quickly.',
   },
   {
     slug: 'animal-emotion-translator',
@@ -199,8 +242,16 @@ export const projects: ProjectContent[] = [
     isFeatured: false,
     year: '2025',
     scope: '5th Jeonnam Student SW Convergence Hackathon',
-    summary: 'An emotion translator that reads animal feelings from their sounds.',
+    summary:
+      'An emotion translator that reads animal feelings from their sounds, built at the 5th Jeonnam Student SW Convergence Hackathon.',
     stack: [],
+    processSteps: [
+      { title: '01 · Listen', description: 'Record the sound an animal makes.' },
+      { title: '02 · Analyze', description: 'Classify the sound to estimate the feeling.' },
+      { title: '03 · Translate', description: 'Show the result as a short, friendly message.' },
+    ],
+    designFocus:
+      'Turn a technical guess into something anyone can understand at a glance, without overstating how sure it is.',
   },
   {
     slug: 'naju-travel',
@@ -214,6 +265,13 @@ export const projects: ProjectContent[] = [
       'A travel app for Naju with an event calendar and a QR stamp challenge for historic sites.',
     stack: ['Next.js', 'TypeScript', 'Prisma'],
     repository: 'https://github.com/The-Toast-Dev/naju_client',
+    processSteps: [
+      { title: '01 · Explore', description: 'Browse Naju’s sights and upcoming events.' },
+      { title: '02 · Plan', description: 'Check the event calendar for your travel dates.' },
+      { title: '03 · Collect', description: 'Scan QR codes at historic sites to collect stamps.' },
+    ],
+    designFocus:
+      'Make exploring feel like a game, while keeping dates, places, and directions easy to find on the go.',
   },
 ]
 

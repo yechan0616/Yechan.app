@@ -28,11 +28,38 @@ export const Note = styled.p`
 `
 
 export const Steps = styled.ul`
-  display: grid;
-  gap: ${({ theme }) => theme.space[6]};
+  display: flex;
+  flex-direction: column;
   list-style: none;
 
+  & > li {
+    padding: ${({ theme }) => theme.space[4]} 0;
+    border-top: 1px solid ${({ theme }) => theme.color.border.default};
+  }
+
+  & > li:last-of-type {
+    border-bottom: 1px solid ${({ theme }) => theme.color.border.default};
+  }
+
   ${({ theme }) => theme.mq.md} {
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: ${({ theme }) => theme.space[6]};
+
+    & > li,
+    & > li:last-of-type {
+      padding: 0;
+      border: 0;
+    }
+  }
+`
+
+export const Header = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.space[8]};
+
+  ${({ theme }) => theme.mq.md} {
+    gap: ${({ theme }) => theme.space[12]};
   }
 `

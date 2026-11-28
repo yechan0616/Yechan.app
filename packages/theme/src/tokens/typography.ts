@@ -25,5 +25,6 @@ export const font = {
     summary: '24.5px',
     label: '25px',
     body: '28px',
+    loose: '32px',
   },
 } as const

@@ -8,7 +8,7 @@ const base = ({ theme }: { theme: Theme }) => css`
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  height: ${theme.space[8]};
+  min-height: ${theme.size.touch};
   padding: 0;
   border: 0;
   background: none;
@@ -23,6 +23,10 @@ const base = ({ theme }: { theme: Theme }) => css`
 
   &:hover {
     color: ${theme.color.text.primary};
+  }
+
+  ${theme.mq.md} {
+    min-height: ${theme.space[8]};
   }
 `
 

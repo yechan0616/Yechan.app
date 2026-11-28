@@ -62,37 +62,39 @@ function ProjectResultsView({ items, pageSize, messages, pagination, query, path
 
   return (
     <S.Root>
-      <ProjectStatusFilters
-        selected={query.status}
-        label={messages.filter.label}
-        getLabel={(status) => (status === 'all' ? messages.filter.all : messages.status[status])}
-        getHref={(status) => hrefOf({ status, page: 1 })}
-      />
-      {!items.length && <StatusMessage {...messages.empty} />}
-      {items.length > 0 && !filtered.length && <StatusMessage {...messages.filteredEmpty} />}
-      {visible.length > 0 && (
-        <AnimatePresence mode='wait' initial={false}>
-          <S.List
-            key={`${query.status}-${page}`}
-            $rows={totalPages > 1 ? size : 0}
-            variants={listVariants}
-            initial='hidden'
-            animate='shown'
-            exit='exit'
-            onClick={(event) => (event.target as Element).closest('a') && markReturnToList()}
-          >
-            {visible.map((item) => (
-              <ProjectListItem
-                key={item.id}
-                title={item.title}
-                href={item.href}
-                description={item.description}
-                status={item.status && messages.status[item.status]}
-              />
-            ))}
-          </S.List>
-        </AnimatePresence>
-      )}
+      <S.Body>
+        <ProjectStatusFilters
+          selected={query.status}
+          label={messages.filter.label}
+          getLabel={(status) => (status === 'all' ? messages.filter.all : messages.status[status])}
+          getHref={(status) => hrefOf({ status, page: 1 })}
+        />
+        {!items.length && <StatusMessage {...messages.empty} />}
+        {items.length > 0 && !filtered.length && <StatusMessage {...messages.filteredEmpty} />}
+        {visible.length > 0 && (
+          <AnimatePresence mode='wait' initial={false}>
+            <S.List
+              key={`${query.status}-${page}`}
+              $rows={totalPages > 1 ? size : 0}
+              variants={listVariants}
+              initial='hidden'
+              animate='shown'
+              exit='exit'
+              onClick={(event) => (event.target as Element).closest('a') && markReturnToList()}
+            >
+              {visible.map((item) => (
+                <ProjectListItem
+                  key={item.id}
+                  title={item.title}
+                  href={item.href}
+                  description={item.description}
+                  status={item.status && messages.status[item.status]}
+                />
+              ))}
+            </S.List>
+          </AnimatePresence>
+        )}
+      </S.Body>
       {totalPages > 1 && (
         <Pagination
           current={page}

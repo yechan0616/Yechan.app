@@ -1,5 +1,6 @@
 export const size = {
   content: '640px',
+  touch: '44px',
   column: {
     label: '140px',
     year: '96px',
@@ -9,5 +10,6 @@ export const size = {
   summary: {
     title: '25px',
     description: '49px',
+    padding: '10px',
   },
 } as const

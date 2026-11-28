@@ -8,18 +8,27 @@ const item = ({ theme }: { theme: Theme }) => css`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: ${theme.space[7]};
-  height: ${theme.space[7]};
+  width: ${theme.size.touch};
+  height: ${theme.size.touch};
   font-size: ${theme.font.size.sm};
   line-height: ${theme.font.lineHeight.label};
+
+  ${theme.mq.md} {
+    width: ${theme.space[7]};
+    height: ${theme.space[7]};
+  }
 `
 
 export const Root = styled.nav`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: ${({ theme }) => theme.space[4]};
+  gap: ${({ theme }) => theme.space[1]};
   width: 100%;
+
+  ${({ theme }) => theme.mq.md} {
+    gap: ${({ theme }) => theme.space[4]};
+  }
 `
 
 export const Link = styled(NextLink)`
@@ -27,12 +36,15 @@ export const Link = styled(NextLink)`
   position: relative;
   color: ${({ theme }) => theme.color.text.tertiary};
 
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -${({ theme }) => theme.space[2]};
-  }
   transition: color 0.2s;
+
+  ${({ theme }) => theme.mq.md} {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -${({ theme }) => theme.space[2]};
+    }
+  }
 
   &:hover {
     color: ${({ theme }) => theme.color.text.primary};

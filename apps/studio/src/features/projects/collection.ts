@@ -7,7 +7,6 @@ import { publishedVisibleOrLoggedIn } from 'shared/access/visible-or-logged-in'
 import { dateWithPrecisionField } from 'shared/fields/date-with-precision'
 import { linksField } from 'shared/fields/links'
 import { projectLinkTypes } from 'shared/fields/options'
-import { orderField } from 'shared/fields/order'
 import { slugField } from 'shared/fields/slug'
 import { visibilityField } from 'shared/fields/visibility'
 import { revalidateBySlug } from 'shared/hooks/revalidate'
@@ -17,9 +16,10 @@ export const Projects: CollectionConfig = {
   labels: { singular: 'Project', plural: 'Projects' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'date', 'status', 'isFeatured', 'order', '_status'],
+    defaultColumns: ['title', 'date', 'status', 'isFeatured', '_status'],
   },
-  defaultSort: 'order',
+  defaultSort: '_order',
+  orderable: true,
   access: {
     read: publishedVisibleOrLoggedIn,
     create: isLoggedIn,
@@ -78,7 +78,6 @@ export const Projects: CollectionConfig = {
       defaultValue: false,
       admin: { position: 'sidebar' },
     },
-    orderField(),
     visibilityField(),
   ],
   hooks: revalidateBySlug(tags.project, tags.projects),

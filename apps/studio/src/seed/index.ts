@@ -39,7 +39,7 @@ const seedProjects = async (payload: Payload) => {
   for (const name of content.skills) skillIds.set(name, await createSkill(payload, name))
 
   const ids = new Map<string, number>()
-  for (const [index, project] of content.projects.entries()) {
+  for (const project of content.projects) {
     const { stack, repository, website, year, ...rest } = project
     const links = [
       repository && {
@@ -57,7 +57,6 @@ const seedProjects = async (payload: Payload) => {
         datePrecision: 'year',
         links,
         stack: stack.map((name) => skillIds.get(name)).filter((id) => id !== undefined),
-        order: index + 1,
         _status: 'published',
       },
     })
@@ -69,7 +68,7 @@ const seedProjects = async (payload: Payload) => {
 const seedTimeline = async (payload: Payload) => {
   await payload.delete({ collection: 'timeline', where: { id: { exists: true } } })
 
-  for (const [index, item] of content.timeline.entries()) {
+  for (const item of content.timeline) {
     const { year, isHighlighted = false, ...rest } = item
     await payload.create({
       collection: 'timeline',
@@ -78,7 +77,6 @@ const seedTimeline = async (payload: Payload) => {
         isHighlighted,
         date: `${year}-01-01T12:00:00.000Z`,
         datePrecision: 'year',
-        order: index + 1,
       },
     })
   }

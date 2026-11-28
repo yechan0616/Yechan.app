@@ -233,6 +233,7 @@ export interface OverviewBlock {
  */
 export interface Project {
   id: number;
+  _order?: string | null;
   title: string;
   /**
    * Used in the URL. Generated from the title when empty.
@@ -267,10 +268,6 @@ export interface Project {
     | null;
   designFocus?: string | null;
   isFeatured?: boolean | null;
-  /**
-   * Lower numbers appear first.
-   */
-  order?: number | null;
   /**
    * Hides from the site without deleting.
    */
@@ -451,6 +448,7 @@ export interface Media {
  */
 export interface Timeline {
   id: number;
+  _order?: string | null;
   title: string;
   description?: string | null;
   date?: string | null;
@@ -476,10 +474,6 @@ export interface Timeline {
    */
   organization?: string | null;
   isHighlighted?: boolean | null;
-  /**
-   * Lower numbers appear first.
-   */
-  order?: number | null;
   /**
    * Hides from the site without deleting.
    */
@@ -780,6 +774,7 @@ export interface TimelineBlockSelect<T extends boolean = true> {
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
+  _order?: T;
   title?: T;
   slug?: T;
   tagline?: T;
@@ -808,7 +803,6 @@ export interface ProjectsSelect<T extends boolean = true> {
       };
   designFocus?: T;
   isFeatured?: T;
-  order?: T;
   isVisible?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -831,6 +825,7 @@ export interface SkillsSelect<T extends boolean = true> {
  * via the `definition` "timeline_select".
  */
 export interface TimelineSelect<T extends boolean = true> {
+  _order?: T;
   title?: T;
   description?: T;
   date?: T;
@@ -839,7 +834,6 @@ export interface TimelineSelect<T extends boolean = true> {
   type?: T;
   organization?: T;
   isHighlighted?: T;
-  order?: T;
   isVisible?: T;
   updatedAt?: T;
   createdAt?: T;

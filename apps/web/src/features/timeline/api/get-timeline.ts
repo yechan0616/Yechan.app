@@ -12,7 +12,7 @@ type Options = {
   highlighted?: boolean
 }
 
-const FIELDS = ['title', 'description', 'organization', 'date', 'type', 'order'] as const
+const FIELDS = ['title', 'description', 'organization', 'date', 'type'] as const
 
 export type TimelineSummary = Pick<Timeline, 'id' | (typeof FIELDS)[number]>
 
@@ -20,7 +20,7 @@ export const getTimeline = async (locale: Locale, { types, limit, highlighted }:
   const data = await cmsFetch<{ docs: TimelineSummary[] }>('/api/timeline', {
     query: {
       locale,
-      sort: '-date,order',
+      sort: '-date,_order',
       depth: 0,
       ...selectQuery(FIELDS),
       'where[type][in]': types?.length ? types.join(',') : undefined,

@@ -1,8 +1,6 @@
 import { yearOf } from 'shared/lib/format-date'
 
-type Dated = { date?: string | null; order?: number | null }
-
-const byOrder = (a: Dated, b: Dated) => (a.order ?? Infinity) - (b.order ?? Infinity)
+type Dated = { date?: string | null }
 
 export const groupByYear = <T extends Dated>(items: T[]) => {
   const groups = new Map<string, T[]>()
@@ -12,5 +10,5 @@ export const groupByYear = <T extends Dated>(items: T[]) => {
     if (group) group.push(item)
     else groups.set(year, [item])
   }
-  return [...groups].map(([year, list]) => ({ year, items: list.sort(byOrder) }))
+  return [...groups].map(([year, list]) => ({ year, items: list }))
 }

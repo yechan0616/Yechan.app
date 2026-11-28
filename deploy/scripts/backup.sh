@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Daily backup: pg_dump (custom format) + media volume tarball.
+# Daily backup: pg_dump (custom format) + media volume tarball, then optional off-server sync.
 set -euo pipefail
 
 BACKUP_DIR="${BACKUP_DIR:-/srv/yechan-backups}"
@@ -25,5 +25,12 @@ docker run --rm \
   alpine:3.22 tar -czf /backup/media.tgz -C /data .
 
 find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d -mtime +"$KEEP_DAYS" -exec rm -rf {} +
+
+if [ -n "${BACKUP_REMOTE:-}" ]; then
+  rsync -a --delete --exclude backup.log \
+    -e "ssh -i ${BACKUP_SSH_KEY:-$HOME/.ssh/backup_remote} -o BatchMode=yes" \
+    "$BACKUP_DIR/" "$BACKUP_REMOTE"
+  echo "Synced to $BACKUP_REMOTE"
+fi
 
 echo "Backup saved to $TARGET"

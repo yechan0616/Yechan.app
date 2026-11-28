@@ -1,0 +1,37 @@
+name: edge
+
+services:
+  npm:
+    image: jc21/nginx-proxy-manager:2.16.0
+    restart: unless-stopped
+    ports:
+      - '${TAILSCALE_IP}:80:80'
+      - '${TAILSCALE_IP}:443:443'
+      - '${TAILSCALE_IP}:81:81'
+    volumes:
+      - npm-data:/data
+      - npm-letsencrypt:/etc/letsencrypt
+    networks:
+      - ingress
+    healthcheck:
+      test: ['CMD', '/usr/bin/check-health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.2
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+    networks:
+      - ingress
+
+networks:
+  ingress:
+    external: true
+
+volumes:
+  npm-data:
+  npm-letsencrypt:

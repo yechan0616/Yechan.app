@@ -1,6 +1,6 @@
 export const font = {
   family: {
-    sans: "'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+    sans: "var(--font-inter), Inter, 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
     mono: 'ui-monospace, SFMono-Regular, Menlo, monospace',
   },
   size: {
@@ -20,8 +20,10 @@ export const font = {
     bold: 700,
   },
   lineHeight: {
-    tight: 1.25,
-    normal: 1.5,
-    relaxed: 1.7,
+    title: '18px',
+    caption: '21px',
+    summary: '24.5px',
+    label: '25px',
+    body: '28px',
   },
 } as const

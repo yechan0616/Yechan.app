@@ -42,3 +42,9 @@ export const getProjectBySlug = async (slug: string, locale: Locale) => {
   })
   return data.docs[0] ?? null
 }
+
+export const getProjectEntries = () =>
+  cmsFetch<{ docs: Pick<Project, 'id' | 'slug' | 'updatedAt'>[] }>('/api/projects', {
+    query: { depth: 0, pagination: false, ...selectQuery(['slug', 'updatedAt']) },
+    tags: [tags.projects],
+  }).then((data) => data.docs)

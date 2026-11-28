@@ -5,10 +5,10 @@ import { blockBaseFields } from '../base-fields'
 export const RichText: Block = {
   slug: 'richText',
   interfaceName: 'RichTextBlock',
-  labels: { singular: '글', plural: '글' },
+  labels: { singular: 'Text', plural: 'Text' },
   fields: [
-    { name: 'heading', type: 'text', label: '제목', localized: true },
-    { name: 'content', type: 'richText', label: '내용', localized: true },
+    { name: 'heading', type: 'text', label: 'Title', localized: true },
+    { name: 'content', type: 'richText', label: 'Content', localized: true },
     ...blockBaseFields(),
   ],
 }

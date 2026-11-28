@@ -6,11 +6,18 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
-import { contentLocale } from '@yechan/cms-types'
+import { defaultLocale, locales } from '@yechan/cms-types'
 
 import { Users } from 'features/auth'
+import { Certifications } from 'features/certifications'
 import { Media } from 'features/media'
+import { Navigation } from 'features/navigation'
 import { Pages } from 'features/pages'
+import { Profile } from 'features/profile'
+import { Projects } from 'features/projects'
+import { SiteSettings } from 'features/site-settings'
+import { Skills } from 'features/skills'
+import { Timeline } from 'features/timeline'
 import { env } from 'shared/lib/env'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -27,13 +34,11 @@ export default buildConfig({
   },
   cors: [env.webUrl],
   csrf: [env.webUrl],
-  collections: [Pages, Media, Users],
+  collections: [Pages, Projects, Skills, Timeline, Certifications, Media, Users],
+  globals: [Profile, SiteSettings, Navigation],
   localization: {
-    locales: [
-      { code: 'ko', label: '한국어' },
-      { code: 'en', label: 'English' },
-    ],
-    defaultLocale: contentLocale,
+    locales: locales.map((code) => ({ code, label: code.toUpperCase() })),
+    defaultLocale,
     fallback: true,
   },
   editor: lexicalEditor(),

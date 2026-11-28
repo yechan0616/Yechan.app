@@ -1,15 +1,17 @@
 import type { CollectionConfig } from 'payload'
 
+import { tags } from '@yechan/cms-types'
+
 import { blocks } from 'blocks'
 import { isLoggedIn } from 'shared/access/is-logged-in'
 import { publishedOrLoggedIn } from 'shared/access/published-or-logged-in'
+import { seoField } from 'shared/fields/seo'
 import { slugField } from 'shared/fields/slug'
-
-import { revalidatePage, revalidatePageDelete } from './hooks'
+import { revalidateBySlug } from 'shared/hooks/revalidate'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
-  labels: { singular: '페이지', plural: '페이지' },
+  labels: { singular: 'Page', plural: 'Pages' },
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
@@ -22,12 +24,10 @@ export const Pages: CollectionConfig = {
   },
   versions: { drafts: true },
   fields: [
-    { name: 'title', type: 'text', label: '제목', required: true, localized: true },
+    { name: 'title', type: 'text', label: 'Title', required: true, localized: true },
     slugField(),
-    { name: 'layout', type: 'blocks', label: '구성', blocks },
+    { name: 'layout', type: 'blocks', label: 'Layout', blocks },
+    seoField(),
   ],
-  hooks: {
-    afterChange: [revalidatePage],
-    afterDelete: [revalidatePageDelete],
-  },
+  hooks: revalidateBySlug(tags.page, tags.pages),
 }

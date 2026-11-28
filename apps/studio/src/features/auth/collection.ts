@@ -4,7 +4,7 @@ import { isLoggedIn } from 'shared/access/is-logged-in'
 
 export const Users: CollectionConfig = {
   slug: 'users',
-  labels: { singular: '관리자', plural: '관리자' },
+  labels: { singular: 'Admin', plural: 'Admins' },
   admin: { useAsTitle: 'email' },
   access: {
     read: isLoggedIn,

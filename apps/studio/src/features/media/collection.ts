@@ -3,11 +3,11 @@ import type { CollectionConfig } from 'payload'
 import { tags } from '@yechan/cms-types'
 
 import { isLoggedIn } from 'shared/access/is-logged-in'
-import { revalidate } from 'shared/lib/revalidate'
+import { revalidateCollection } from 'shared/hooks/revalidate'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  labels: { singular: '미디어', plural: '미디어' },
+  labels: { singular: 'Media', plural: 'Media' },
   access: {
     read: () => true,
     create: isLoggedIn,
@@ -23,21 +23,8 @@ export const Media: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'alt', type: 'text', label: '대체 텍스트', localized: true },
-    { name: 'caption', type: 'text', label: '캡션', localized: true },
+    { name: 'alt', type: 'text', label: 'Alt text', localized: true },
+    { name: 'caption', type: 'text', label: 'Caption', localized: true },
   ],
-  hooks: {
-    afterChange: [
-      async ({ doc }) => {
-        await revalidate([tags.media])
-        return doc
-      },
-    ],
-    afterDelete: [
-      async ({ doc }) => {
-        await revalidate([tags.media])
-        return doc
-      },
-    ],
-  },
+  hooks: revalidateCollection(tags.media),
 }

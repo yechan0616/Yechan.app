@@ -4,13 +4,13 @@ export const blockBaseFields = (): Field[] => [
   {
     name: 'anchorId',
     type: 'text',
-    label: '앵커 ID',
-    admin: { description: '예: projects → #projects 로 이동' },
+    label: 'Anchor ID',
+    admin: { description: 'e.g. projects → links to #projects' },
   },
   {
     name: 'isVisible',
     type: 'checkbox',
-    label: '보이기',
+    label: 'Visible',
     defaultValue: true,
   },
 ]

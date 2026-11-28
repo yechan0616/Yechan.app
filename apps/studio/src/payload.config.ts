@@ -10,6 +10,7 @@ import { defaultLocale, locales } from '@yechan/cms-types'
 
 import { PasskeyChallenges, passkeyEndpoints, Passkeys, Users } from 'features/auth'
 import { Media } from 'features/media'
+import { branding } from 'features/branding'
 import { Pages } from 'features/pages'
 import { Profile } from 'features/profile'
 import { Projects } from 'features/projects'
@@ -25,7 +26,9 @@ export default buildConfig({
   routes: { admin: '/' },
   admin: {
     user: Users.slug,
+    meta: { titleSuffix: branding.titleSuffix },
     components: {
+      graphics: branding.graphics,
       afterLogin: ['/features/auth/components/PasskeyLogin/passkey-login.index#PasskeyLogin'],
     },
     importMap: {

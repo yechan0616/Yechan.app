@@ -15,29 +15,15 @@ export const Profile: GlobalConfig = {
   fields: [
     { name: 'name', type: 'text', label: 'Name', required: true },
     {
-      type: 'row',
-      fields: [
-        { name: 'role', type: 'text', label: 'Role', localized: true },
-        { name: 'tagline', type: 'text', label: 'Tagline', localized: true },
-      ],
+      name: 'tagline',
+      type: 'text',
+      label: 'Tagline',
+      localized: true,
+      admin: { description: 'Shown on the home page when Bio is empty.' },
     },
     { name: 'bio', type: 'richText', label: 'Bio', localized: true },
-    {
-      type: 'row',
-      fields: [
-        { name: 'profileImage', type: 'upload', label: 'Profile image', relationTo: 'media' },
-        {
-          name: 'bannerImage',
-          type: 'upload',
-          label: 'Banner image',
-          relationTo: 'media',
-          admin: { description: 'Hidden when empty.' },
-        },
-      ],
-    },
     { name: 'email', type: 'email', label: 'Email' },
     linksField(socialPlatforms, 'socialLinks'),
-    { name: 'resume', type: 'upload', label: 'Resume', relationTo: 'media' },
   ],
   hooks: { afterChange: [revalidateGlobal] },
 }

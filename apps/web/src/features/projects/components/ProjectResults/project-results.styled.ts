@@ -1,7 +1,7 @@
 'use client'
 
 import styled from '@emotion/styled'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 
 export const Root = styled.div`
   display: flex;
@@ -9,7 +9,7 @@ export const Root = styled.div`
   gap: ${({ theme }) => theme.space[12]};
 `
 
-export const List = styled(motion.ul, {
+export const List = styled(m.ul, {
   shouldForwardProp: (prop) => !prop.startsWith('$'),
 })<{ $rows: number }>`
   display: flex;

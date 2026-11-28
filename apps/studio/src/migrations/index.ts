@@ -4,6 +4,7 @@ import * as migration_20261128_070032_design_remove from './20261128_070032_desi
 import * as migration_20261128_071741_fix_project_status_enum from './20261128_071741_fix_project_status_enum'
 import * as migration_20261128_072842_remove_ko_locale from './20261128_072842_remove_ko_locale'
 import * as migration_20261128_074551_timeline_remove_page_size from './20261128_074551_timeline_remove_page_size'
+import * as migration_20261128_083604_remove_unused_fields from './20261128_083604_remove_unused_fields'
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261128_074551_timeline_remove_page_size.up,
     down: migration_20261128_074551_timeline_remove_page_size.down,
     name: '20261128_074551_timeline_remove_page_size',
+  },
+  {
+    up: migration_20261128_083604_remove_unused_fields.up,
+    down: migration_20261128_083604_remove_unused_fields.down,
+    name: '20261128_083604_remove_unused_fields',
   },
 ]

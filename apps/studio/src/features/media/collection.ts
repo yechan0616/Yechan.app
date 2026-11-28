@@ -22,9 +22,6 @@ export const Media: CollectionConfig = {
       { name: 'full', width: 1600 },
     ],
   },
-  fields: [
-    { name: 'alt', type: 'text', label: 'Alt text', localized: true },
-    { name: 'caption', type: 'text', label: 'Caption', localized: true },
-  ],
+  fields: [{ name: 'alt', type: 'text', label: 'Alt text', localized: true }],
   hooks: revalidateCollection(tags.media),
 }

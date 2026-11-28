@@ -1,14 +1,16 @@
-import type { Timeline } from '@yechan/cms-types'
-
 import { yearOf } from 'shared/lib/format-date'
 
-const byOrder = (a: Timeline, b: Timeline) => (a.order ?? Infinity) - (b.order ?? Infinity)
+type Dated = { date?: string | null; order?: number | null }
 
-export const groupByYear = (items: Timeline[]) => {
-  const groups = new Map<string, Timeline[]>()
-  items.forEach((item) => {
+const byOrder = (a: Dated, b: Dated) => (a.order ?? Infinity) - (b.order ?? Infinity)
+
+export const groupByYear = <T extends Dated>(items: T[]) => {
+  const groups = new Map<string, T[]>()
+  for (const item of items) {
     const year = yearOf(item.date) ?? ''
-    groups.set(year, [...(groups.get(year) ?? []), item])
-  })
-  return [...groups].map(([year, list]) => ({ year, items: [...list].sort(byOrder) }))
+    const group = groups.get(year)
+    if (group) group.push(item)
+    else groups.set(year, [item])
+  }
+  return [...groups].map(([year, list]) => ({ year, items: list.sort(byOrder) }))
 }

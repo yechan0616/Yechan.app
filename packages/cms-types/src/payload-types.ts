@@ -71,7 +71,6 @@ export interface Config {
     projects: Project;
     skills: Skill;
     timeline: Timeline;
-    certifications: Certification;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -85,7 +84,6 @@ export interface Config {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     skills: SkillsSelect<false> | SkillsSelect<true>;
     timeline: TimelineSelect<false> | TimelineSelect<true>;
-    certifications: CertificationsSelect<false> | CertificationsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -100,12 +98,10 @@ export interface Config {
   globals: {
     profile: Profile;
     siteSettings: SiteSetting;
-    navigation: Navigation;
   };
   globalsSelect: {
     profile: ProfileSelect<false> | ProfileSelect<true>;
     siteSettings: SiteSettingsSelect<false> | SiteSettingsSelect<true>;
-    navigation: NavigationSelect<false> | NavigationSelect<true>;
   };
   locale: 'en';
   widgets: {
@@ -239,14 +235,10 @@ export interface Project {
    */
   slug: string;
   tagline?: string | null;
-  thumbnail?: (number | null) | Media;
   date?: string | null;
   endDate?: string | null;
   datePrecision?: ('year' | 'month' | 'day') | null;
   status?: ('in-progress' | 'completed' | 'maintained' | 'archived') | null;
-  type?: ('work' | 'personal' | 'team' | 'hackathon' | 'competition' | 'other') | null;
-  role?: string | null;
-  team?: string | null;
   stack?: (number | Skill)[] | null;
   links?:
     | {
@@ -270,22 +262,6 @@ export interface Project {
       }[]
     | null;
   designFocus?: string | null;
-  body?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  gallery?: (number | Media)[] | null;
   isFeatured?: boolean | null;
   /**
    * Lower numbers appear first.
@@ -301,52 +277,6 @@ export interface Project {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt?: string | null;
-  caption?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    thumbnail?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    full?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "skills".
  */
 export interface Skill {
@@ -356,27 +286,6 @@ export interface Skill {
    * Used in the URL. Generated from the title when empty.
    */
   slug: string;
-  icon?: (number | null) | Media;
-  category?:
-    | (
-        | 'language'
-        | 'frontend'
-        | 'backend'
-        | 'database'
-        | 'mobile'
-        | 'devops'
-        | 'design'
-        | 'hardware'
-        | 'tool'
-        | 'other'
-      )
-    | null;
-  isPrimary?: boolean | null;
-  /**
-   * Turn off if only used in project stacks.
-   */
-  showInSkills?: boolean | null;
-  url?: string | null;
   /**
    * Lower numbers appear first.
    */
@@ -489,6 +398,51 @@ export interface TimelineBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    full?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "timeline".
  */
 export interface Timeline {
@@ -513,42 +467,11 @@ export interface Timeline {
         | 'other'
       )
     | null;
+  /**
+   * Shown when Description is empty.
+   */
   organization?: string | null;
-  result?: string | null;
-  project?: (number | null) | Project;
-  links?:
-    | {
-        type?: ('website' | 'github' | 'article' | 'video' | 'other') | null;
-        label?: string | null;
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
   isHighlighted?: boolean | null;
-  /**
-   * Lower numbers appear first.
-   */
-  order?: number | null;
-  /**
-   * Hides from the site without deleting.
-   */
-  isVisible?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "certifications".
- */
-export interface Certification {
-  id: number;
-  name: string;
-  issuer?: string | null;
-  level?: string | null;
-  issuedAt?: string | null;
-  expiresAt?: string | null;
-  credentialId?: string | null;
-  url?: string | null;
   /**
    * Lower numbers appear first.
    */
@@ -625,10 +548,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'timeline';
         value: number | Timeline;
-      } | null)
-    | ({
-        relationTo: 'certifications';
-        value: number | Certification;
       } | null)
     | ({
         relationTo: 'media';
@@ -814,14 +733,10 @@ export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   tagline?: T;
-  thumbnail?: T;
   date?: T;
   endDate?: T;
   datePrecision?: T;
   status?: T;
-  type?: T;
-  role?: T;
-  team?: T;
   stack?: T;
   links?:
     | T
@@ -842,8 +757,6 @@ export interface ProjectsSelect<T extends boolean = true> {
         id?: T;
       };
   designFocus?: T;
-  body?: T;
-  gallery?: T;
   isFeatured?: T;
   order?: T;
   isVisible?: T;
@@ -858,11 +771,6 @@ export interface ProjectsSelect<T extends boolean = true> {
 export interface SkillsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
-  icon?: T;
-  category?: T;
-  isPrimary?: T;
-  showInSkills?: T;
-  url?: T;
   order?: T;
   isVisible?: T;
   updatedAt?: T;
@@ -880,34 +788,7 @@ export interface TimelineSelect<T extends boolean = true> {
   datePrecision?: T;
   type?: T;
   organization?: T;
-  result?: T;
-  project?: T;
-  links?:
-    | T
-    | {
-        type?: T;
-        label?: T;
-        url?: T;
-        id?: T;
-      };
   isHighlighted?: T;
-  order?: T;
-  isVisible?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "certifications_select".
- */
-export interface CertificationsSelect<T extends boolean = true> {
-  name?: T;
-  issuer?: T;
-  level?: T;
-  issuedAt?: T;
-  expiresAt?: T;
-  credentialId?: T;
-  url?: T;
   order?: T;
   isVisible?: T;
   updatedAt?: T;
@@ -919,7 +800,6 @@ export interface CertificationsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
-  caption?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1036,7 +916,9 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Profile {
   id: number;
   name: string;
-  role?: string | null;
+  /**
+   * Shown on the home page when Bio is empty.
+   */
   tagline?: string | null;
   bio?: {
     root: {
@@ -1053,11 +935,6 @@ export interface Profile {
     };
     [k: string]: unknown;
   } | null;
-  profileImage?: (number | null) | Media;
-  /**
-   * Hidden when empty.
-   */
-  bannerImage?: (number | null) | Media;
   email?: string | null;
   socialLinks?:
     | {
@@ -1067,7 +944,6 @@ export interface Profile {
         id?: string | null;
       }[]
     | null;
-  resume?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1084,31 +960,6 @@ export interface SiteSetting {
     ogImage?: (number | null) | Media;
   };
   favicon?: (number | null) | Media;
-  /**
-   * {year} becomes the current year. e.g. © {year} Yechan Moon
-   */
-  footerText?: string | null;
-  showLastUpdated?: boolean | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "navigation".
- */
-export interface Navigation {
-  id: number;
-  items?:
-    | {
-        label: string;
-        type?: ('page' | 'anchor' | 'external') | null;
-        page?: (number | null) | Page;
-        anchor?: string | null;
-        url?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  showLocaleSwitcher?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1118,11 +969,8 @@ export interface Navigation {
  */
 export interface ProfileSelect<T extends boolean = true> {
   name?: T;
-  role?: T;
   tagline?: T;
   bio?: T;
-  profileImage?: T;
-  bannerImage?: T;
   email?: T;
   socialLinks?:
     | T
@@ -1132,7 +980,6 @@ export interface ProfileSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
-  resume?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1151,28 +998,6 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         ogImage?: T;
       };
   favicon?: T;
-  footerText?: T;
-  showLastUpdated?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "navigation_select".
- */
-export interface NavigationSelect<T extends boolean = true> {
-  items?:
-    | T
-    | {
-        label?: T;
-        type?: T;
-        page?: T;
-        anchor?: T;
-        url?: T;
-        id?: T;
-      };
-  showLocaleSwitcher?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

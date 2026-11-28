@@ -5,7 +5,6 @@ export const tags = {
   projects: 'projects',
   skills: 'skills',
   timeline: 'timeline',
-  certifications: 'certifications',
   media: 'media',
   global: (slug: string) => `global:${slug}`,
 } as const

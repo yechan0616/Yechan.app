@@ -9,9 +9,7 @@ import sharp from 'sharp'
 import { defaultLocale, locales } from '@yechan/cms-types'
 
 import { Users } from 'features/auth'
-import { Certifications } from 'features/certifications'
 import { Media } from 'features/media'
-import { Navigation } from 'features/navigation'
 import { Pages } from 'features/pages'
 import { Profile } from 'features/profile'
 import { Projects } from 'features/projects'
@@ -34,8 +32,8 @@ export default buildConfig({
   },
   cors: [env.webUrl],
   csrf: [env.webUrl],
-  collections: [Pages, Projects, Skills, Timeline, Certifications, Media, Users],
-  globals: [Profile, SiteSettings, Navigation],
+  collections: [Pages, Projects, Skills, Timeline, Media, Users],
+  globals: [Profile, SiteSettings],
   localization: {
     locales: locales.map((code) => ({ code, label: code.toUpperCase() })),
     defaultLocale,

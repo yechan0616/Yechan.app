@@ -1,0 +1,20 @@
+{
+	email {$ACME_EMAIL}
+}
+
+yechan.app {
+	redir https://www.yechan.app{uri} permanent
+}
+
+www.yechan.app {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+studio.yechan.app {
+	encode zstd gzip
+	request_body {
+		max_size 50MB
+	}
+	reverse_proxy studio:3001
+}

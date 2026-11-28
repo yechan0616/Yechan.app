@@ -1,0 +1,19 @@
+{
+  "extends": "@yechan/typescript-config/nextjs.json",
+  "compilerOptions": {
+    "paths": {
+      "blocks/*": ["./src/blocks/*"],
+      "features/*": ["./src/features/*"],
+      "shared/*": ["./src/shared/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "../../packages/ui/src/emotion.d.ts"
+  ],
+  "exclude": ["node_modules"]
+}

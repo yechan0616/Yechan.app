@@ -1,0 +1,48 @@
+{
+  "name": "@yechan/studio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.3",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev --port 3001",
+    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start --port 3001",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
+    "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "~3.94.2",
+    "@payloadcms/next": "~3.94.2",
+    "@payloadcms/richtext-lexical": "~3.94.2",
+    "@payloadcms/ui": "~3.94.2",
+    "@yechan/cms-types": "workspace:*",
+    "cross-env": "^7.0.3",
+    "graphql": "^16.8.1",
+    "next": "~16.4.6",
+    "payload": "~3.94.2",
+    "react": "~19.2.9",
+    "react-dom": "~19.2.9",
+    "sharp": "0.35.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "~19.2.14",
+    "@types/react-dom": "~19.2.3",
+    "@yechan/eslint-config": "workspace:*",
+    "@yechan/typescript-config": "workspace:*",
+    "eslint": "^9.39.2",
+    "typescript": "~6.0.3"
+  }
+}

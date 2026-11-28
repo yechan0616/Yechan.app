@@ -1,0 +1,4 @@
+{
+  "extends": "@yechan/typescript-config/library.json",
+  "include": ["src"]
+}

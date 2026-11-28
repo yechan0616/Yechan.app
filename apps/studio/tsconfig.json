@@ -1,0 +1,20 @@
+{
+  "extends": "@yechan/typescript-config/nextjs.json",
+  "compilerOptions": {
+    "paths": {
+      "@payload-config": ["./src/payload.config.ts"],
+      "blocks": ["./src/blocks"],
+      "blocks/*": ["./src/blocks/*"],
+      "features/*": ["./src/features/*"],
+      "shared/*": ["./src/shared/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

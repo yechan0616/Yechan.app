@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { isLocale } from '@yechan/cms-types'
 
 import { RenderBlocks } from 'blocks/render-blocks'
+import { buildPageMetadata } from 'features/pages'
 import { getPageBySlug } from 'features/pages/api'
 
 type Props = {
@@ -11,12 +12,21 @@ type Props = {
 
 export const generateStaticParams = async () => []
 
-export default async function Page({ params }: Props) {
+const resolve = async ({ params }: Props) => {
   const { locale, slug = ['home'] } = await params
-  if (!isLocale(locale)) notFound()
-
+  if (!isLocale(locale)) return null
   const page = await getPageBySlug(slug.join('/'), locale)
-  if (!page) notFound()
+  return page ? { page, locale } : null
+}
 
-  return <RenderBlocks blocks={page.layout} locale={locale} />
+export async function generateMetadata(props: Props) {
+  const result = await resolve(props)
+  return result ? buildPageMetadata(result.page, result.locale) : {}
+}
+
+export default async function Page(props: Props) {
+  const result = await resolve(props)
+  if (!result) notFound()
+
+  return <RenderBlocks blocks={result.page.layout} locale={result.locale} />
 }

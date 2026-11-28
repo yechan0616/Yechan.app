@@ -1,4 +1,4 @@
-import { fallbackLocale, isLocale, type Locale } from '@yechan/cms-types'
+import { defaultLocale, isLocale, type Locale } from '@yechan/cms-types'
 
 export const LOCALE_COOKIE = 'NEXT_LOCALE'
 
@@ -18,5 +18,5 @@ const fromAcceptLanguage = (header: string | null) => {
 
 export const detectLocale = (cookie: string | undefined, acceptLanguage: string | null): Locale => {
   if (cookie && isLocale(cookie)) return cookie
-  return fromAcceptLanguage(acceptLanguage) ?? fallbackLocale
+  return fromAcceptLanguage(acceptLanguage) ?? defaultLocale
 }

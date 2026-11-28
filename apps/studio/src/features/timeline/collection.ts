@@ -6,7 +6,6 @@ import { isLoggedIn } from 'shared/access/is-logged-in'
 import { visibleOrLoggedIn } from 'shared/access/visible-or-logged-in'
 import { dateWithPrecisionField } from 'shared/fields/date-with-precision'
 import { timelineTypes } from 'shared/fields/options'
-import { orderField } from 'shared/fields/order'
 import { visibilityField } from 'shared/fields/visibility'
 import { revalidateCollection } from 'shared/hooks/revalidate'
 
@@ -15,9 +14,10 @@ export const Timeline: CollectionConfig = {
   labels: { singular: 'History', plural: 'History' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'date', 'type', 'order'],
+    defaultColumns: ['title', 'date', 'type'],
   },
-  defaultSort: '-date',
+  defaultSort: '_order',
+  orderable: true,
   access: {
     read: visibleOrLoggedIn,
     create: isLoggedIn,
@@ -43,7 +43,6 @@ export const Timeline: CollectionConfig = {
       defaultValue: false,
       admin: { position: 'sidebar' },
     },
-    orderField(),
     visibilityField(),
   ],
   hooks: revalidateCollection(tags.timeline),

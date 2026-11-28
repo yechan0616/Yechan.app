@@ -18,7 +18,7 @@ export type ProjectSummary = Pick<Project, 'id' | (typeof SUMMARY_FIELDS)[number
 
 const fetchSummaries = (query: Record<string, string | number | boolean | undefined>) =>
   cmsFetch<{ docs: ProjectSummary[] }>('/api/projects', {
-    query: { sort: 'order', depth: 0, ...selectQuery(SUMMARY_FIELDS), ...query },
+    query: { sort: '_order', depth: 0, ...selectQuery(SUMMARY_FIELDS), ...query },
     tags: [tags.projects],
   }).then((data) => data.docs)
 

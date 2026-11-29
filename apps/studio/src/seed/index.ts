@@ -126,7 +126,8 @@ const seedPages = async (payload: Payload, projectIds: Map<string, number>) => {
     {
       blockType: 'contact',
       heading: 'Contact',
-      text: 'Find me on {links}, or write to {email}',
+      text: 'Say hello at {email}',
+      showSocialLinks: false,
     },
   ])
 

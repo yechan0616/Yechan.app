@@ -25,6 +25,9 @@ docker run --rm \
   -v "$TARGET":/backup \
   alpine:3.22 tar -czf /backup/media.tgz -C /data .
 
+# Keep the local copy even if off-server steps fail
+trap - ERR
+
 find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d -mtime +"$KEEP_DAYS" -exec rm -rf {} +
 
 if [ -n "${BACKUP_REMOTE:-}" ]; then

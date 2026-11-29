@@ -12,7 +12,7 @@ type Options = {
   highlighted?: boolean
 }
 
-const FIELDS = ['title', 'description', 'organization', 'date', 'type'] as const
+const FIELDS = ['title', 'description', 'organization', 'date', 'type', '_order'] as const
 
 export type TimelineSummary = Pick<Timeline, 'id' | (typeof FIELDS)[number]>
 

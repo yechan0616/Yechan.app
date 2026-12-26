@@ -39,25 +39,3 @@ jobs:
           LABEL: outage
           TITLE: 'Site down: www.yechan.app'
           FAILED: ${{ steps.check.outputs.failed }}
-
-  internal:
-    runs-on: [self-hosted, nova]
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: .github/scripts
-
-      - id: check
-        run: |
-          .github/scripts/uptime-check.sh \
-            'https://studio.yechan.app/admin/login 200' \
-            'https://proxy.yechan.app 200' \
-            'https://git.yechan.app/api/healthz 200' \
-            'http://100.126.5.25:81/api/ 200'
-
-      - run: .github/scripts/uptime-issue.sh
-        env:
-          LABEL: outage-internal
-          TITLE: 'Internal service down (studio / proxy / git)'
-          FAILED: ${{ steps.check.outputs.failed }}
